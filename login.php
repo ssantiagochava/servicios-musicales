@@ -4,6 +4,10 @@ require_once __DIR__ . '/AuthController.php';
 $error = '';
 $correoIngresado = '';
 
+if (($_GET['expirada'] ?? '') === '1') {
+    $error = 'Tu sesión expiró por inactividad. Inicia sesión de nuevo.';
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $correoIngresado = $_POST['correo'] ?? '';
     $password = $_POST['password'] ?? '';

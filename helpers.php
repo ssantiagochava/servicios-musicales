@@ -1,9 +1,7 @@
 <?php
 // Utilidades compartidas por las vistas.
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/sesion.php';
 
 function e(?string $v): string
 {
