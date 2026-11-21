@@ -39,6 +39,6 @@ $subtipoUsuario = $_SESSION['subtipo'] ?? '';
         </ul>
     <?php endif; ?>
 
-    <p><a href="/servicios-musicales/logout.php">Cerrar sesión</a></p>
+    <p><a href="/servicios-musicales/perfil.php">Mi perfil</a> &middot; <a href="/servicios-musicales/logout.php">Cerrar sesión</a></p>
 </body>
 </html>

@@ -110,6 +110,57 @@ function actualizarEmpleado(int $id, string $nombre, string $telefono, string $s
     return ['ok' => true, 'errores' => []];
 }
 
+/** El propio usuario actualiza su nombre y teléfono (RF-05). */
+function actualizarPerfil(int $id, string $nombre, string $telefono): array
+{
+    $errores = [];
+    if ($nombre === '') {
+        $errores[] = 'El nombre completo es obligatorio.';
+    }
+    if ($telefono !== '' && !preg_match('/^[0-9+\-\s]{8,25}$/', $telefono)) {
+        $errores[] = 'El teléfono solo puede tener números, espacios, + y guiones (mínimo 8 caracteres).';
+    }
+    if ($errores) {
+        return ['ok' => false, 'errores' => $errores];
+    }
+
+    try {
+        obtenerConexion()->prepare('UPDATE usuarios SET nombre = :n, telefono = :t WHERE id = :id')
+            ->execute([':n' => mb_substr($nombre, 0, 120), ':t' => $telefono !== '' ? $telefono : null, ':id' => $id]);
+    } catch (PDOException $ex) {
+        error_log('actualizarPerfil: ' . $ex->getMessage());
+        return ['ok' => false, 'errores' => ['No se pudo guardar tu perfil. Intenta más tarde.']];
+    }
+    return ['ok' => true, 'errores' => []];
+}
+
+/** Cambia la contraseña del propio usuario; exige la contraseña actual (RF-05). */
+function cambiarPassword(int $id, string $actual, string $nueva, string $confirmacion): array
+{
+    $u = obtenerUsuario($id);
+    if (!$u || !password_verify($actual, $u['password_hash'])) {
+        return ['ok' => false, 'errores' => ['La contraseña actual no es correcta.']];
+    }
+    if (strlen($nueva) < 8) {
+        return ['ok' => false, 'errores' => ['La nueva contraseña debe tener al menos 8 caracteres.']];
+    }
+    if ($nueva !== $confirmacion) {
+        return ['ok' => false, 'errores' => ['La nueva contraseña y su confirmación no coinciden.']];
+    }
+    if (hash_equals($actual, $nueva)) {
+        return ['ok' => false, 'errores' => ['La nueva contraseña debe ser distinta de la actual.']];
+    }
+
+    try {
+        obtenerConexion()->prepare('UPDATE usuarios SET password_hash = :h WHERE id = :id')
+            ->execute([':h' => password_hash($nueva, PASSWORD_DEFAULT), ':id' => $id]);
+    } catch (PDOException $ex) {
+        error_log('cambiarPassword: ' . $ex->getMessage());
+        return ['ok' => false, 'errores' => ['No se pudo cambiar la contraseña. Intenta más tarde.']];
+    }
+    return ['ok' => true, 'errores' => []];
+}
+
 /**
  * Activa o desactiva cualquier cuenta sin borrar su historial (RF-08).
  * No permite que el administrador se desactive a sí mismo ni dejar el sistema sin administradores activos.
