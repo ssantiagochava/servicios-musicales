@@ -113,10 +113,13 @@ También se puede crear un cliente nuevo en `http://localhost/servicios-musicale
 - Aprobar o rechazar alquileres, con motivo del rechazo (RF-26).
 - Configuración de horarios de asesoría (RF-31).
 - Administración de usuarios: crear y editar cuentas de empleados con su subtipo, restablecer su contraseña, y activar o desactivar cualquier cuenta sin perder su historial (RF-06, RF-08).
-- Resumen con totales (parcial de RF-40).
+- Asignar una cotización pendiente o en proceso a un empleado de Ventas/Atención; si ya tiene responsable, solo esa persona puede tomarla (RF-13).
+- Panel general con cotizaciones por tipo y estado, alquileres activos y vencidos, asesorías por estado y las del día, pedidos de uniformes por estado y usuarios activos (RF-40).
 
 ### Sistema
 - Control de acceso por rol en cada página (RF-07). Un rol sin permiso recibe error 403.
+- Todos los roles pueden editar su nombre y teléfono y cambiar su contraseña, que exige la contraseña actual (RF-05).
+- La sesión expira tras 30 minutos de inactividad (RNF-05) y su cookie es `HttpOnly` y `SameSite=Lax`.
 - La sesión se revalida contra la base de datos en cada petición: si el administrador desactiva una cuenta, su sesión abierta se cierra al instante, y un cambio de subtipo aplica sin volver a iniciar sesión.
 - Al aceptar una cotización de uniformes se crea el pedido en estado "Solicitado" (RF-17).
 - Cada cambio de estado se guarda con fecha, hora y usuario (RF-38).
@@ -126,10 +129,8 @@ También se puede crear un cliente nuevo en `http://localhost/servicios-musicale
 | Requerimiento | Estado |
 |---|---|
 | RF-04 Recuperación de contraseña | La tabla existe, falta la pantalla |
-| RF-05 Edición de perfil | Pendiente |
 | RF-11 Adjuntar archivo a la cotización | Pendiente (opcional) |
 | RF-39 Notificaciones por correo | Pendiente; la tabla `notificaciones` existe |
-| RF-40 Panel del administrador completo | Parcial |
 
 ## Seguridad aplicada
 
@@ -138,6 +139,7 @@ También se puede crear un cliente nuevo en `http://localhost/servicios-musicale
 - Toda salida HTML pasa por `htmlspecialchars` (RNF-03).
 - Token CSRF en todos los formularios que modifican datos (RNF-04).
 - Mensaje de login genérico que no revela si falló el correo o la contraseña (RF-02).
+- Expiración de sesión por inactividad y cookie de sesión `HttpOnly` y `SameSite=Lax` (RNF-05).
 - Credenciales fuera del repositorio mediante `config.php` ignorado por git (RNF-18).
 - Transacciones y bloqueo de filas (`FOR UPDATE`) en reservas y alquileres para evitar dobles reservas (RNF-17).
 
@@ -151,6 +153,7 @@ Proyecto Programado/
 │   └── migracion_02_asesorias.sql  Solo para bases creadas con la primera versión
 ├── config.example.php              Plantilla de conexión (copiar a config.php)
 ├── database.php                    Conexión PDO
+├── sesion.php                      Inicio de sesión PHP y plazo de inactividad
 ├── helpers.php                     Escape HTML, CSRF y mensajes entre páginas
 ├── historial.php                   Registro de cambios de estado
 ├── auth_guard.php                  Control de sesión y de acceso por rol
@@ -160,12 +163,14 @@ Proyecto Programado/
 ├── AsesoriaController.php          Lógica de horarios y asesorías
 ├── UsuarioController.php           Lógica de cuentas de empleados y activación
 ├── UniformeController.php          Lógica de pedidos de uniformes, tallas y estados
+├── ResumenController.php           Datos del panel general del administrador
 ├── login.php, registro.php, logout.php, index.php
 ├── panel_cliente.php, panel_empleado.php, panel_admin.php
 ├── cotizacion_*.php, bandeja_cotizaciones.php, gestionar_cotizacion.php
 ├── catalogo.php, alquiler_*.php, admin_catalogo.php, admin_alquileres.php, gestion_alquileres.php
 ├── asesoria_*.php, admin_horarios.php, gestion_asesorias.php, agenda_asesorias.php
 ├── gestion_uniformes.php, uniforme_detalle.php
+├── perfil.php
 └── admin_usuarios.php
 ```
 
