@@ -1,0 +1,15 @@
+# Configuracion local con la contrasena de la base de datos: NUNCA se sube
+config.php
+
+# Archivos subidos por usuarios (si se agregan en el futuro)
+uploads/
+
+# Sistema operativo y editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Registros
+*.log
