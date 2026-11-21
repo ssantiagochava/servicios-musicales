@@ -21,8 +21,11 @@ function resumenAdministrador(): array
     }
 
     $porEstado = function (string $tabla, array $estadosPosibles) use ($pdo): array {
+        // El nombre de tabla se interpola en el SQL, así que solo se admiten estas tres (nunca datos externos).
+        if (!in_array($tabla, ['alquileres', 'asesorias', 'pedidos_uniforme'], true)) {
+            throw new InvalidArgumentException("Tabla no permitida: $tabla");
+        }
         $r = array_fill_keys($estadosPosibles, 0);
-        // $tabla viene de código propio, nunca del usuario.
         foreach ($pdo->query("SELECT estado, COUNT(*) AS n FROM $tabla GROUP BY estado") as $f) {
             $r[$f['estado']] = (int) $f['n'];
         }

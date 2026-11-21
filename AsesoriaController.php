@@ -127,14 +127,14 @@ function reservarAsesoria(int $clienteId, int $horarioId, string $tipo, string $
         $futuro = $h && ($h['fecha'] > date('Y-m-d') || ($h['fecha'] === date('Y-m-d') && $h['hora_inicio'] > date('H:i:s')));
         if (!$h || !$futuro) {
             $pdo->rollBack();
-            return ['ok' => false, 'errores' => ['Ese horario ya no está disponible.']];
+            return ['ok' => false, 'errores' => ['El horario ya no está disponible. Elige otro bloque.']];
         }
 
         $ocupado = $pdo->prepare('SELECT 1 FROM asesorias WHERE horario_activo = :id');
         $ocupado->execute([':id' => $horarioId]);
         if ($ocupado->fetchColumn()) {
             $pdo->rollBack();
-            return ['ok' => false, 'errores' => ['Otro cliente reservó ese horario antes que tú. Elige otro.']];
+            return ['ok' => false, 'errores' => ['El horario ya no está disponible: otro cliente lo reservó antes. Elige otro bloque.']];
         }
 
         $pdo->prepare(
@@ -149,7 +149,7 @@ function reservarAsesoria(int $clienteId, int $horarioId, string $tipo, string $
             $pdo->rollBack();
         }
         if ($ex->getCode() === '23000') {
-            return ['ok' => false, 'errores' => ['Otro cliente reservó ese horario antes que tú. Elige otro.']];
+            return ['ok' => false, 'errores' => ['El horario ya no está disponible: otro cliente lo reservó antes. Elige otro bloque.']];
         }
         error_log('reservarAsesoria: ' . $ex->getMessage());
         return ['ok' => false, 'errores' => ['No se pudo reservar la asesoría. Intenta más tarde.']];
