@@ -1,8 +1,7 @@
 <?php
 require_once __DIR__ . '/auth_guard.php';
-require_once __DIR__ . '/database.php';
-
 require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/SeguimientoController.php';
 
 exigirRol(['Cliente']);
 
@@ -11,26 +10,7 @@ $error = '';
 $solicitudes = [];
 
 try {
-    // Panel de seguimiento (RF-37): todas las solicitudes del cliente con su estado actual.
-    $stmt = obtenerConexion()->prepare(
-        "SELECT 'Cotización' AS tipo, numero_seguimiento AS referencia, creado_en AS fecha, estado,
-                id AS cotizacion_id, NULL AS alquiler_id, NULL AS asesoria_id, NULL AS pedido_id
-           FROM cotizaciones WHERE cliente_id = :c1
-         UNION ALL
-         SELECT 'Alquiler', i.nombre, a.creado_en, a.estado, NULL, a.id, NULL, NULL
-           FROM alquileres a JOIN instrumentos i ON i.id = a.instrumento_id WHERE a.cliente_id = :c2
-         UNION ALL
-         SELECT 'Asesoría', CONCAT(h.fecha, ' ', TIME_FORMAT(h.hora_inicio, '%H:%i'), ' - ', a.tipo),
-                a.creado_en, a.estado, NULL, NULL, a.id, NULL
-           FROM asesorias a JOIN horarios_asesoria h ON h.id = a.horario_id WHERE a.cliente_id = :c3
-         UNION ALL
-         SELECT 'Uniformes', CONCAT('Pedido de ', c.numero_seguimiento), p.creado_en, p.estado, NULL, NULL, NULL, p.id
-           FROM pedidos_uniforme p JOIN cotizaciones c ON c.id = p.cotizacion_id WHERE p.cliente_id = :c4
-         ORDER BY fecha DESC"
-    );
-    $uid = $_SESSION['usuario_id'];
-    $stmt->execute([':c1' => $uid, ':c2' => $uid, ':c3' => $uid, ':c4' => $uid]);
-    $solicitudes = $stmt->fetchAll();
+    $solicitudes = solicitudesDelCliente((int) $_SESSION['usuario_id']);
 } catch (PDOException $ex) {
     error_log('Panel cliente: ' . $ex->getMessage());
     $error = 'No se pudieron cargar tus solicitudes.';
@@ -76,7 +56,7 @@ try {
                             <a href="/servicios-musicales/uniforme_detalle.php?id=<?php echo (int) $s['pedido_id']; ?>"><?php echo e($s['referencia']); ?></a>
                         <?php else: echo e($s['referencia']); endif; ?>
                     </td>
-                    <td><?php echo e($s['fecha']); ?></td>
+                    <td><?php echo fechaHoraCR($s['fecha']); ?></td>
                     <td><?php echo e($s['estado']); ?></td>
                 </tr>
             <?php endforeach; ?>
