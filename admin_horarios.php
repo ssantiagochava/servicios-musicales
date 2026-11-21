@@ -73,7 +73,7 @@ $horarios = listarHorariosAdmin();
             <tr><th>Fecha</th><th>Horario</th><th>Modalidad</th><th>Estado</th><th></th></tr>
             <?php foreach ($horarios as $h): ?>
                 <tr>
-                    <td><?php echo e($h['fecha']); ?></td>
+                    <td><?php echo fechaCR($h['fecha']); ?></td>
                     <td><?php echo e(substr($h['hora_inicio'], 0, 5)); ?> - <?php echo e(substr($h['hora_fin'], 0, 5)); ?></td>
                     <td><?php echo e($h['modalidad']); ?></td>
                     <td><?php echo $h['ocupado'] ? 'Reservado' : 'Disponible'; ?></td>

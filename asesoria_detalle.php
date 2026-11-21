@@ -26,7 +26,7 @@ if (!$a) {
     <?php mostrarFlash(); ?>
 
     <p><strong>Tipo:</strong> <?php echo e($a['tipo']); ?><br>
-       <strong>Fecha:</strong> <?php echo e($a['fecha']); ?>, <?php echo e(substr($a['hora_inicio'], 0, 5)); ?> - <?php echo e(substr($a['hora_fin'], 0, 5)); ?><br>
+       <strong>Fecha:</strong> <?php echo fechaCR($a['fecha']); ?>, <?php echo e(substr($a['hora_inicio'], 0, 5)); ?> - <?php echo e(substr($a['hora_fin'], 0, 5)); ?><br>
        <strong>Modalidad:</strong> <?php echo e($a['modalidad']); ?><br>
        <strong>Estado:</strong> <?php echo e($a['estado']); ?><br>
        <strong>Atendida por:</strong> <?php echo e($a['responsable'] ?? 'Por asignar'); ?></p>
@@ -44,7 +44,7 @@ if (!$a) {
     <h2>Historial de estados</h2>
     <ul>
         <?php foreach ($a['historial'] as $h): ?>
-            <li><?php echo e($h['cambiado_en']); ?> &mdash;
+            <li><?php echo fechaHoraCR($h['cambiado_en']); ?> &mdash;
                 <?php echo $h['estado_anterior'] ? e($h['estado_anterior']) . ' &rarr; ' : ''; ?><?php echo e($h['estado_nuevo']); ?>
                 (<?php echo e($h['usuario']); ?>)</li>
         <?php endforeach; ?>

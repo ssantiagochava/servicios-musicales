@@ -68,7 +68,7 @@ $horarios = listarHorariosLibres($filtro);
                 <?php foreach ($horarios as $h): ?>
                     <label style="display:block;">
                         <input type="radio" name="horario" value="<?php echo (int) $h['id']; ?>" <?php echo (int) $h['id'] === $horarioSel ? 'checked' : ''; ?> required>
-                        <?php echo e($h['fecha']); ?>, <?php echo e(substr($h['hora_inicio'], 0, 5)); ?> - <?php echo e(substr($h['hora_fin'], 0, 5)); ?>
+                        <?php echo fechaCR($h['fecha']); ?>, <?php echo e(substr($h['hora_inicio'], 0, 5)); ?> - <?php echo e(substr($h['hora_fin'], 0, 5)); ?>
                         (<?php echo e($h['modalidad']); ?>)
                     </label>
                 <?php endforeach; ?>

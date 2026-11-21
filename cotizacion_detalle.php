@@ -42,7 +42,7 @@ $vigente = $cot['estado'] === 'Enviada' && $cot['vigente_hasta'] >= date('Y-m-d'
 
     <p><strong>Tipo:</strong> <?php echo e($cot['tipo']); ?><br>
        <strong>Estado:</strong> <?php echo e($cot['estado']); ?><br>
-       <strong>Solicitada:</strong> <?php echo e($cot['creado_en']); ?><br>
+       <strong>Solicitada:</strong> <?php echo fechaHoraCR($cot['creado_en']); ?><br>
        <strong>Responsable:</strong> <?php echo e($cot['responsable'] ?? 'Sin asignar'); ?></p>
     <?php if ($cot['descripcion']): ?><p><strong>Comentarios:</strong> <?php echo e($cot['descripcion']); ?></p><?php endif; ?>
 
@@ -62,7 +62,7 @@ $vigente = $cot['estado'] === 'Enviada' && $cot['vigente_hasta'] >= date('Y-m-d'
     <?php if ($cot['monto'] !== null): ?>
         <h2>Respuesta de la empresa</h2>
         <p><strong>Monto:</strong> ₡<?php echo number_format((float) $cot['monto'], 2, ',', '.'); ?><br>
-           <strong>Vigente hasta:</strong> <?php echo e($cot['vigente_hasta']); ?></p>
+           <strong>Vigente hasta:</strong> <?php echo fechaCR($cot['vigente_hasta']); ?></p>
         <p><?php echo nl2br(e($cot['detalle_respuesta'])); ?></p>
     <?php endif; ?>
 
@@ -74,13 +74,13 @@ $vigente = $cot['estado'] === 'Enviada' && $cot['vigente_hasta'] >= date('Y-m-d'
             <button type="submit" name="accion" value="rechazar">Rechazar cotización</button>
         </form>
     <?php elseif ($cot['estado'] === 'Enviada'): ?>
-        <p style="color: red;">Esta cotización venció el <?php echo e($cot['vigente_hasta']); ?> y ya no se puede aceptar.</p>
+        <p style="color: red;">Esta cotización venció el <?php echo fechaCR($cot['vigente_hasta']); ?> y ya no se puede aceptar.</p>
     <?php endif; ?>
 
     <h2>Historial de estados</h2>
     <ul>
         <?php foreach ($cot['historial'] as $h): ?>
-            <li><?php echo e($h['cambiado_en']); ?> &mdash;
+            <li><?php echo fechaHoraCR($h['cambiado_en']); ?> &mdash;
                 <?php echo $h['estado_anterior'] ? e($h['estado_anterior']) . ' &rarr; ' : ''; ?><?php echo e($h['estado_nuevo']); ?>
                 (<?php echo e($h['usuario']); ?>)</li>
         <?php endforeach; ?>

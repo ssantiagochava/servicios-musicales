@@ -49,13 +49,13 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
                     <td><?php echo (int) $a['id']; ?></td>
                     <td><?php echo e($a['cliente']); ?></td>
                     <td><?php echo e($a['instrumento']); ?></td>
-                    <td><?php echo e($a['fecha_inicio']); ?> al <?php echo e($a['fecha_fin']); ?></td>
+                    <td><?php echo fechaCR($a['fecha_inicio']); ?> al <?php echo fechaCR($a['fecha_fin']); ?></td>
                     <td>
                         <form method="POST" action="/servicios-musicales/gestion_alquileres.php">
                             <?php echo csrfCampo(); ?>
                             <input type="hidden" name="accion" value="entregar">
                             <input type="hidden" name="id" value="<?php echo (int) $a['id']; ?>">
-                            <input type="text" name="observaciones" placeholder="Observaciones" maxlength="255">
+                            <input type="text" name="observaciones" aria-label="Observaciones de la entrega" placeholder="Observaciones" maxlength="255">
                             <button type="submit">Entregar</button>
                         </form>
                     </td>
@@ -75,13 +75,13 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
                     <td><?php echo (int) $a['id']; ?></td>
                     <td><?php echo e($a['cliente']); ?></td>
                     <td><?php echo e($a['instrumento']); ?></td>
-                    <td><?php echo e($a['fecha_fin']); ?><?php echo $a['vencido'] ? ' <strong style="color:red;">VENCIDO</strong>' : ''; ?></td>
+                    <td><?php echo fechaCR($a['fecha_fin']); ?><?php echo $a['vencido'] ? ' <strong style="color:red;">VENCIDO</strong>' : ''; ?></td>
                     <td>
                         <form method="POST" action="/servicios-musicales/gestion_alquileres.php">
                             <?php echo csrfCampo(); ?>
                             <input type="hidden" name="accion" value="devolver">
                             <input type="hidden" name="id" value="<?php echo (int) $a['id']; ?>">
-                            <select name="condicion" required>
+                            <select name="condicion" required aria-label="Condición del instrumento devuelto">
                                 <option value="">Condición...</option>
                                 <?php foreach (CONDICIONES_DEVOLUCION as $c): ?>
                                     <option value="<?php echo e($c); ?>"><?php echo e($c); ?></option>

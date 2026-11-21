@@ -48,7 +48,7 @@ while (count($filas) < 6) {
     <p><strong>Cotización de origen:</strong> <?php echo e($p['numero_seguimiento']); ?><br>
        <strong>Cantidad total:</strong> <?php echo (int) $p['cantidad_total']; ?> uniformes<br>
        <strong>Estado:</strong> <?php echo e($p['estado']); ?><br>
-       <strong>Entrega estimada:</strong> <?php echo $p['fecha_estimada_entrega'] ? e($p['fecha_estimada_entrega']) : 'Aún sin definir'; ?></p>
+       <strong>Entrega estimada:</strong> <?php echo $p['fecha_estimada_entrega'] ? fechaCR($p['fecha_estimada_entrega']) : 'Aún sin definir'; ?></p>
 
     <h2>Tallas</h2>
     <?php if ($errores): ?>
@@ -62,8 +62,8 @@ while (count($filas) < 6) {
             <input type="hidden" name="id" value="<?php echo $id; ?>">
             <?php foreach ($filas as $i => $f): ?>
                 <div>
-                    <input type="text" name="talla[<?php echo $i; ?>]" maxlength="10" size="6" placeholder="Talla" value="<?php echo e($f['talla']); ?>">
-                    <input type="number" name="cantidad[<?php echo $i; ?>]" min="1" placeholder="Cantidad" value="<?php echo e($f['cantidad']); ?>">
+                    <input type="text" name="talla[<?php echo $i; ?>]" aria-label="Talla <?php echo $i + 1; ?>" maxlength="10" size="6" placeholder="Talla" value="<?php echo e($f['talla']); ?>">
+                    <input type="number" name="cantidad[<?php echo $i; ?>]" aria-label="Cantidad de la talla <?php echo $i + 1; ?>" min="1" placeholder="Cantidad" value="<?php echo e($f['cantidad']); ?>">
                 </div>
             <?php endforeach; ?>
             <br><button type="submit">Guardar tallas</button>
@@ -83,7 +83,7 @@ while (count($filas) < 6) {
     <h2>Historial de estados</h2>
     <ul>
         <?php foreach ($p['historial'] as $h): ?>
-            <li><?php echo e($h['cambiado_en']); ?> &mdash;
+            <li><?php echo fechaHoraCR($h['cambiado_en']); ?> &mdash;
                 <?php echo $h['estado_anterior'] ? e($h['estado_anterior']) . ' &rarr; ' : ''; ?><?php echo e($h['estado_nuevo']); ?>
                 (<?php echo e($h['usuario']); ?>)</li>
         <?php endforeach; ?>

@@ -8,6 +8,20 @@ function e(?string $v): string
     return htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8');
 }
 
+/** Fecha en el formato de Costa Rica, dd/mm/aaaa (RNF-20). Acepta fechas y fechas con hora. */
+function fechaCR(?string $valor): string
+{
+    $t = ($valor !== null && $valor !== '') ? strtotime($valor) : false;
+    return $t === false ? e($valor) : date('d/m/Y', $t);
+}
+
+/** Fecha y hora, dd/mm/aaaa HH:mm (RNF-20). */
+function fechaHoraCR(?string $valor): string
+{
+    $t = ($valor !== null && $valor !== '') ? strtotime($valor) : false;
+    return $t === false ? e($valor) : date('d/m/Y H:i', $t);
+}
+
 // Protección CSRF (RNF-04): un token por sesión que cada formulario POST debe enviar.
 function csrfToken(): string
 {

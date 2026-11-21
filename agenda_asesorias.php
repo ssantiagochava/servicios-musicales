@@ -46,7 +46,7 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
         <a href="<?php echo e($base . date('Y-m-d')); ?>">Hoy</a>
         <a href="<?php echo e($base . $siguiente); ?>">Siguiente &rarr;</a>
     </p>
-    <h2><?php echo $vista === 'semana' ? 'Semana del ' . e($desde) . ' al ' . e($hasta) : e($fecha); ?></h2>
+    <h2><?php echo $vista === 'semana' ? 'Semana del ' . fechaCR($desde) . ' al ' . fechaCR($hasta) : fechaCR($fecha); ?></h2>
 
     <?php if (empty($asesorias)): ?>
         <p>No hay asesorías confirmadas en este periodo.</p>
@@ -55,7 +55,7 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
             <tr><th>Fecha</th><th>Horario</th><th>Cliente</th><th>Tipo</th><th>Modalidad</th><th>Responsable</th></tr>
             <?php foreach ($asesorias as $a): ?>
                 <tr>
-                    <td><?php echo e($a['fecha']); ?></td>
+                    <td><?php echo fechaCR($a['fecha']); ?></td>
                     <td><?php echo e(substr($a['hora_inicio'], 0, 5)); ?> - <?php echo e(substr($a['hora_fin'], 0, 5)); ?></td>
                     <td><?php echo e($a['cliente']); ?></td>
                     <td><?php echo e($a['tipo']); ?></td>

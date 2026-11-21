@@ -77,10 +77,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <tr><th>Descripción</th><th>Cantidad</th><th>Marca preferida</th><th>Características</th></tr>
             <?php foreach ($filas as $i => $f): ?>
                 <tr>
-                    <td><input type="text" name="item_descripcion[<?php echo $i; ?>]" maxlength="200" value="<?php echo e($f['descripcion']); ?>"></td>
-                    <td><input type="number" name="item_cantidad[<?php echo $i; ?>]" min="1" value="<?php echo e($f['cantidad']); ?>"></td>
-                    <td><input type="text" name="item_marca[<?php echo $i; ?>]" maxlength="80" value="<?php echo e($f['marca']); ?>"></td>
-                    <td><input type="text" name="item_caracteristicas[<?php echo $i; ?>]" value="<?php echo e($f['caracteristicas']); ?>"></td>
+                    <td><input type="text" name="item_descripcion[<?php echo $i; ?>]" aria-label="Descripción del ítem <?php echo $i + 1; ?>" maxlength="200" value="<?php echo e($f['descripcion']); ?>"></td>
+                    <td><input type="number" name="item_cantidad[<?php echo $i; ?>]" aria-label="Cantidad del ítem <?php echo $i + 1; ?>" min="1" value="<?php echo e($f['cantidad']); ?>"></td>
+                    <td><input type="text" name="item_marca[<?php echo $i; ?>]" aria-label="Marca preferida del ítem <?php echo $i + 1; ?>" maxlength="80" value="<?php echo e($f['marca']); ?>"></td>
+                    <td><input type="text" name="item_caracteristicas[<?php echo $i; ?>]" aria-label="Características del ítem <?php echo $i + 1; ?>" value="<?php echo e($f['caracteristicas']); ?>"></td>
                 </tr>
             <?php endforeach; ?>
         </table>

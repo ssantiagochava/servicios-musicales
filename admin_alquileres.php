@@ -48,7 +48,7 @@ $activos = listarAlquileres(['Aprobado', 'Entregado']);
                     <td><?php echo (int) $a['id']; ?></td>
                     <td><?php echo e($a['cliente']); ?></td>
                     <td><?php echo e($a['instrumento']); ?></td>
-                    <td><?php echo e($a['fecha_inicio']); ?> al <?php echo e($a['fecha_fin']); ?></td>
+                    <td><?php echo fechaCR($a['fecha_inicio']); ?> al <?php echo fechaCR($a['fecha_fin']); ?></td>
                     <td>₡<?php echo number_format((float) $a['costo_estimado'], 2, ',', '.'); ?></td>
                     <td>
                         <form method="POST" action="/servicios-musicales/admin_alquileres.php" style="display:inline">
@@ -59,7 +59,7 @@ $activos = listarAlquileres(['Aprobado', 'Entregado']);
                         <form method="POST" action="/servicios-musicales/admin_alquileres.php" style="display:inline">
                             <?php echo csrfCampo(); ?>
                             <input type="hidden" name="id" value="<?php echo (int) $a['id']; ?>">
-                            <input type="text" name="motivo" placeholder="Motivo del rechazo" maxlength="255" required>
+                            <input type="text" name="motivo" aria-label="Motivo del rechazo" placeholder="Motivo del rechazo" maxlength="255" required>
                             <button type="submit" name="accion" value="rechazar">Rechazar</button>
                         </form>
                     </td>
@@ -79,7 +79,7 @@ $activos = listarAlquileres(['Aprobado', 'Entregado']);
                     <td><?php echo (int) $a['id']; ?></td>
                     <td><?php echo e($a['cliente']); ?></td>
                     <td><?php echo e($a['instrumento']); ?></td>
-                    <td><?php echo e($a['fecha_inicio']); ?> al <?php echo e($a['fecha_fin']); ?></td>
+                    <td><?php echo fechaCR($a['fecha_inicio']); ?> al <?php echo fechaCR($a['fecha_fin']); ?></td>
                     <td><?php echo e($a['estado']); ?><?php echo $a['vencido'] ? ' <strong style="color:red;">(VENCIDO)</strong>' : ''; ?></td>
                 </tr>
             <?php endforeach; ?>

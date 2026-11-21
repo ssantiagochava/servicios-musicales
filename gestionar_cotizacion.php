@@ -70,7 +70,7 @@ $esMia = (int) $cot['empleado_id'] === $empleadoId;
        <strong>Tipo:</strong> <?php echo e($cot['tipo']); ?><br>
        <strong>Estado:</strong> <?php echo e($cot['estado']); ?><br>
        <strong>Responsable:</strong> <?php echo e($cot['responsable'] ?? 'Sin asignar'); ?><br>
-       <strong>Solicitada:</strong> <?php echo e($cot['creado_en']); ?></p>
+       <strong>Solicitada:</strong> <?php echo fechaHoraCR($cot['creado_en']); ?></p>
     <?php if ($cot['descripcion']): ?><p><strong>Comentarios:</strong> <?php echo e($cot['descripcion']); ?></p><?php endif; ?>
 
     <h2>Ítems</h2>
@@ -126,14 +126,14 @@ $esMia = (int) $cot['empleado_id'] === $empleadoId;
     <?php elseif ($cot['monto'] !== null): ?>
         <h2>Respuesta enviada</h2>
         <p><strong>Monto:</strong> ₡<?php echo number_format((float) $cot['monto'], 2, ',', '.'); ?><br>
-           <strong>Vigente hasta:</strong> <?php echo e($cot['vigente_hasta']); ?></p>
+           <strong>Vigente hasta:</strong> <?php echo fechaCR($cot['vigente_hasta']); ?></p>
         <p><?php echo nl2br(e($cot['detalle_respuesta'])); ?></p>
     <?php endif; ?>
 
     <h2>Historial de estados</h2>
     <ul>
         <?php foreach ($cot['historial'] as $h): ?>
-            <li><?php echo e($h['cambiado_en']); ?> &mdash;
+            <li><?php echo fechaHoraCR($h['cambiado_en']); ?> &mdash;
                 <?php echo $h['estado_anterior'] ? e($h['estado_anterior']) . ' &rarr; ' : ''; ?><?php echo e($h['estado_nuevo']); ?>
                 (<?php echo e($h['usuario']); ?>)</li>
         <?php endforeach; ?>
