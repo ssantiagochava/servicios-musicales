@@ -32,8 +32,11 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Agenda de asesorías - Servicios Musicales</title>
+    <link rel="stylesheet" href="/servicios-musicales/estilos.css">
+    <link rel="stylesheet" href="/servicios-musicales/tema-arpa.css">
+    <link rel="stylesheet" href="/servicios-musicales/marca.css">
 </head>
-<body>
+<body class="tema-arpa">
     <h1>Agenda de asesorías</h1>
     <p><a href="/servicios-musicales/<?php echo $volver; ?>">&larr; Volver al panel</a> |
        <a href="/servicios-musicales/gestion_asesorias.php">Gestionar asesorías</a></p>

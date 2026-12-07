@@ -1,0 +1,95 @@
+/* ==========================================================
+   tema-saxo.css  -  Tema "Saxofón" (bandeja de cotizaciones): latón y terciopelo verde
+   Uso:  <body class="tema-saxo">
+   Sin internet la tipografía cae a una letra del sistema sin romperse.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&display=swap");
+
+.tema-saxo {
+  --tinta: #f3ecd8; --fondo: #10261f; --linea: #254a3c;
+  --acento: #e2b43c; --acento-fuerte: #f4d37a; --tinta-sobre-acento: #2a1b05;
+  --error-fondo: #3a1318; --error-texto: #ffb3b9;
+  --fuente-titulos: "Playfair Display", Georgia, serif;
+  --alto: 92px;
+  position: relative;
+  margin: 2rem auto 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto) + 2.2rem);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #e2b43c, 0 0 0 6px #07130f, 0 0 46px 6px rgba(226,180,60,.2), 0 30px 60px rgba(0,0,0,.6);
+}
+/* Fondo del escenario (si el navegador no soporta :has, se ve la página sola) */
+:root:has(body.tema-saxo) { min-height: 100%; background: radial-gradient(circle at 50% 0%, #1d4a3a, #07130f 70%); }
+
+.tema-saxo::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--alto);
+  border-radius: 10px 10px 0 0; border-bottom: 3px solid #7a5a10;
+  background: radial-gradient(circle at 60px 46px, #f4f1e6 0 10px, #2a1b05 10px 12px, transparent 13px) 0 0 / 120px 100% repeat-x, linear-gradient(180deg, transparent 0 44px, #7a5a10 44px 48px, transparent 48px), linear-gradient(#f6d77a, #c8921a 55%, #8a5f0b);
+}
+.tema-saxo::after {
+  content: "Musical\A Chorus"; white-space: pre; position: absolute;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--fuente-titulos); top: 7px; right: 1.6rem; width: 78px; height: 78px; font-style: italic; font-size: .85rem; line-height: 1.1; color: #f4d37a; border-radius: 50%; border: 5px solid #e2b43c; background: radial-gradient(circle at 50% 40%, #1a3d32, #07130f); box-shadow: 0 4px 10px rgba(0,0,0,.6);
+}
+
+.tema-saxo h1 { display: flex; align-items: center; gap: .8rem; font-size: 2.4rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 1.4rem; }
+.tema-saxo h1::before { content: ""; flex: none; width: 40px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M25 5c-6-2-9 1-9 6v17c0 4-3 6-7 6' stroke='%23e2b43c' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M2 31h13l4 8H0z' fill='%23e2b43c'/%3E%3Ccircle cx='16' cy='13' r='2' fill='%2310261f'/%3E%3Ccircle cx='16' cy='21' r='2' fill='%2310261f'/%3E%3Ccircle cx='16' cy='28' r='1.6' fill='%2310261f'/%3E%3C/svg%3E") no-repeat center / contain; }
+.tema-saxo h2 { color: #e2b43c; font-weight: 700; margin-top: 2.4rem; }
+.tema-saxo a { text-decoration-color: #f4d37a; }
+.tema-saxo label { margin-right: .5rem; }
+
+.tema-saxo table { border: 0; border-collapse: separate; border-spacing: 0; }
+.tema-saxo th { background: linear-gradient(#f6d77a, #c8921a 55%, #a9760f); color: #2a1b05; font-weight: 700; border-bottom: 3px solid #0b1a15; }
+.tema-saxo th:first-child { border-radius: 6px 0 0 0; } .tema-saxo th:last-child { border-radius: 0 6px 0 0; }
+.tema-saxo td { background: #15332a; border-bottom: 1px solid var(--linea); }
+.tema-saxo tr:nth-child(even) td { background: #1a3d32; }
+.tema-saxo tr[style*="fdd"] td { background: var(--error-fondo) !important; }
+.tema-saxo tr[style*="777"] { opacity: .6; }
+.tema-saxo strong[style*="red"] { display: inline-block; padding: .05rem .5rem; margin-left: .3rem; color: #fff !important; background: #c4162a; border-radius: 4px; font-size: .85rem; }
+.tema-saxo p[style*="red"] { padding: .6rem 1rem; background: var(--error-fondo); border-left: 4px solid #c4162a; border-radius: 4px; color: var(--error-texto) !important; }
+
+.tema-saxo input[type="text"], .tema-saxo input[type="url"], .tema-saxo input[type="number"], .tema-saxo input[type="email"],
+.tema-saxo input[type="password"], .tema-saxo input[type="tel"], .tema-saxo input[type="date"], .tema-saxo input[type="time"],
+.tema-saxo select, .tema-saxo textarea { color: #f3ecd8; background: #0b1a15; border: 1px solid #3b6b58; border-radius: 6px; color-scheme: dark; }
+.tema-saxo input:focus, .tema-saxo select:focus { border-color: #e2b43c; }
+.tema-saxo :focus-visible { outline: 3px solid #e2b43c; outline-offset: 2px; }
+
+.tema-saxo button {
+  font: inherit; font-weight: 700; color: #2a1b05; padding: .45rem 1.15rem .5rem; margin: .15rem .2rem;
+  background: linear-gradient(#f6d77a, #c8921a 55%, #a9760f); border: 1px solid #5a3d06; border-bottom: 5px solid #5a3d06; border-radius: 12px;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.tema-saxo button:hover { filter: brightness(1.1); }
+.tema-saxo button:active { transform: translateY(4px); border-bottom-width: 1px; }
+
+@media (max-width: 720px) {
+  .tema-saxo { --alto: 70px; width: calc(100% - 1.5rem); }
+  .tema-saxo::after { transform: scale(.78); transform-origin: right top; }
+  .tema-saxo h1 { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-saxo button:active { transform: none; } }
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-saxo { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%23e2b43c' stroke-opacity='0.1' stroke-width='1'/%3E%3Cg fill='%23e2b43c' fill-opacity='0.22'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%23e2b43c' stroke-opacity='0.22' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-saxo ::selection { background: #e2b43c; color: #2a1b05; }
+:root:has(body.tema-saxo) { scrollbar-color: #e2b43c rgba(0, 0, 0, .3); }
+.tema-saxo h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-saxo h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #e2b43c, transparent); opacity: .55; }
+.tema-saxo tr:hover td { filter: brightness(1.07); }
+.tema-saxo tr:hover td:first-child { box-shadow: inset 4px 0 0 #e2b43c; }
+.tema-saxo button:hover:not(:active) { transform: translateY(-1px); }
+.tema-saxo input:focus, .tema-saxo select:focus, .tema-saxo textarea:focus { box-shadow: 0 0 0 3px rgba(226,180,60,.3); }
+.tema-saxo li a:hover, .tema-saxo div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-saxo div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-saxo h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #e2b43c; opacity: .85; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-saxo h1, .tema-saxo h2, .tema-saxo table, .tema-saxo div[style*="border"], .tema-saxo li a { animation: aparece .55s ease both; }
+  .tema-saxo h1::after { animation: flota 3.2s ease-in-out infinite; }
+.tema-saxo::before { animation: brillo 5s ease-in-out infinite; }
+}

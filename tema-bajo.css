@@ -1,0 +1,211 @@
+/* ==========================================================
+   tema-bajo.css  -  Tema "Bajo eléctrico" (pedidos de uniformes)
+   Uso:  <body class="tema-bajo">
+   Idea: arriba, el mástil de un bajo (arce claro, cuatro cuerdas
+   gruesas, trastes anchos y puntos negros) que termina en la pala
+   con el nombre; el fondo azul profundo y los botones son perillas.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
+
+.tema-bajo {
+  --noche: #0e2233;
+  --noche-claro: #17344d;
+  --turquesa: #34c3b0;
+  --turquesa-fuerte: #7fe3d4;
+  --arce: #dcbb7c;
+  --cromo: #cfd5dc;
+  --luz: #e9f1f5;
+
+  --tinta: var(--luz);
+  --fondo: var(--noche);
+  --linea: #284a66;
+  --acento: var(--turquesa);
+  --acento-fuerte: var(--turquesa-fuerte);
+  --tinta-sobre-acento: #06202b;
+  --error-fondo: #3a1318;
+  --error-texto: #ffb3b9;
+  --fuente-titulos: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --alto-mastil: 92px;
+
+  position: relative;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto-mastil) + 2.2rem);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--cromo), 0 0 0 6px #06121c, 0 0 46px 6px rgba(52, 195, 176, .22), 0 30px 60px rgba(0, 0, 0, .6);
+}
+
+/* Fondo de escenario azul con ondas graves (si el navegador no soporta
+   :has, se ve la página azul normal, sin romperse) */
+:root:has(body.tema-bajo) {
+  min-height: 100%;
+  background:
+    repeating-radial-gradient(circle at 50% 120%, transparent 0 46px, rgba(52, 195, 176, .07) 46px 48px),
+    linear-gradient(180deg, #08141f, #0b2a3d);
+}
+
+/* ---------- Mástil de arce: 4 cuerdas gruesas ---------- */
+.tema-bajo::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--alto-mastil);
+  border-radius: 10px 10px 0 0;
+  border-bottom: 3px solid var(--cromo);
+  background:
+    linear-gradient(180deg,
+      transparent 0 14px, #5d636d 14px 16px,
+      transparent 16px 34px, #555b65 34px 37px,
+      transparent 37px 54px, #4a505a 54px 58px,
+      transparent 58px 73px, #3e444e 73px 78px,
+      transparent 78px),
+    repeating-linear-gradient(90deg, transparent 0 146px, #a2a8b2 146px 149px),
+    radial-gradient(circle at 73px 46px, #15171b 0 7px, transparent 8px) 0 0 / 295px 100% repeat-x,
+    linear-gradient(#e7c98e, var(--arce));
+}
+
+/* ---------- Pala con el nombre ---------- */
+.tema-bajo::after {
+  content: "Musical Chorus";
+  position: absolute;
+  top: 12px;
+  right: 1.6rem;
+  height: 68px;
+  padding: 0 1.6rem 0 1.3rem;
+  display: flex;
+  align-items: center;
+  font-family: var(--fuente-titulos);
+  font-size: 1.15rem;
+  letter-spacing: .04em;
+  color: var(--turquesa-fuerte);
+  background: linear-gradient(135deg, #17344d, #08141f);
+  border: 2px solid var(--cromo);
+  border-radius: 8px 34px 34px 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, .6);
+}
+
+/* ---------- Títulos ---------- */
+.tema-bajo h1 {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  font-size: 2.6rem;
+  font-weight: 400;
+  letter-spacing: .03em;
+  margin-bottom: 1.4rem;
+}
+.tema-bajo h1::before, .tema-bajo h2::before {
+  content: "";
+  flex: none;
+  width: 36px;
+  height: 36px;
+  /* bajo eléctrico pequeño: mástil largo y cuerpo con un cuerno */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(40 20 20)'%3E%3Crect x='18.3' y='0' width='3.4' height='22' fill='%23dcbb7c'/%3E%3Crect x='16.8' y='-1' width='6.4' height='5.5' rx='1' fill='%2334c3b0'/%3E%3Cellipse cx='20' cy='24' rx='6' ry='5' fill='%2334c3b0'/%3E%3Cellipse cx='20' cy='31.5' rx='9' ry='7.5' fill='%2334c3b0'/%3E%3Crect x='16' y='26' width='8' height='2' fill='%2306202b'/%3E%3Crect x='16' y='30' width='8' height='2' fill='%2306202b'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
+.tema-bajo h2 {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: .03em;
+  color: var(--turquesa);
+  margin-top: 2.4rem;
+}
+.tema-bajo h2::before { width: 28px; height: 28px; }
+
+/* ---------- Tarjetas de pedido ---------- */
+.tema-bajo div[style*="border"] {
+  background: linear-gradient(135deg, var(--noche-claro), #12293f);
+  border: 1px solid #2c5373 !important;
+  border-left: 7px solid var(--turquesa) !important;
+  border-radius: 4px 10px 10px 4px;
+  padding: 1rem 1.3rem 1.1rem !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+  line-height: 1.75;
+}
+.tema-bajo div[style*="border"] p { margin: .3rem 0; }
+.tema-bajo div[style*="border"] strong { color: var(--turquesa-fuerte); }
+.tema-bajo span[style*="red"] { color: #ff9aa2 !important; font-weight: 700; }
+.tema-bajo span[style*="#b60"] { color: #ffc766 !important; }
+.tema-bajo summary { cursor: pointer; color: var(--turquesa-fuerte); font-weight: 600; }
+
+/* ---------- Tabla de entregados ---------- */
+.tema-bajo table { border: 0; border-collapse: separate; border-spacing: 0; }
+.tema-bajo th {
+  background: linear-gradient(#e6eaee, #b3bac3);
+  color: #06202b;
+  border-bottom: 3px solid var(--turquesa);
+}
+.tema-bajo th:first-child { border-radius: 6px 0 0 0; }
+.tema-bajo th:last-child  { border-radius: 0 6px 0 0; }
+.tema-bajo td { background: #12293f; border-bottom: 1px solid var(--linea); }
+.tema-bajo tr:nth-child(even) td { background: #17344d; }
+
+/* ---------- Campos ---------- */
+.tema-bajo input[type="text"], .tema-bajo input[type="number"],
+.tema-bajo input[type="date"], .tema-bajo input[type="url"], .tema-bajo select {
+  color: var(--luz);
+  background: #08141f;
+  border: 1px solid #3a6585;
+  border-radius: 6px;
+  color-scheme: dark;
+}
+.tema-bajo input[type="text"] { width: 6rem; }
+.tema-bajo input[type="number"] { width: 7rem; }
+.tema-bajo input::placeholder { color: #7f9bb0; }
+.tema-bajo input:focus, .tema-bajo select:focus { border-color: var(--turquesa); }
+.tema-bajo :focus-visible { outline: 3px solid var(--turquesa); outline-offset: 2px; }
+
+/* ---------- Botones = perillas de amplificador ---------- */
+.tema-bajo button {
+  font: inherit;
+  font-weight: 700;
+  color: #06202b;
+  padding: .45rem 1.2rem .5rem;
+  margin: .15rem .2rem;
+  background: radial-gradient(circle at 50% 18%, #f5f7f9, #b3bac3 60%, #8d949f);
+  border: 1px solid #05101a;
+  border-bottom: 5px solid #5d6670;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.tema-bajo form:has(input[value="avanzar"]) button {
+  background: radial-gradient(circle at 50% 18%, #aef2e8, var(--turquesa) 60%, #1f8a7b);
+  border-bottom-color: #14594f;
+}
+.tema-bajo button:hover { filter: brightness(1.1); }
+.tema-bajo button:active { transform: translateY(4px); border-bottom-width: 1px; }
+
+@media (max-width: 720px) {
+  .tema-bajo { --alto-mastil: 70px; width: calc(100% - 1.5rem); }
+  .tema-bajo::after { top: 8px; height: 50px; font-size: .85rem; padding: 0 1rem; right: .8rem; }
+  .tema-bajo h1 { font-size: 1.9rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-bajo button:active { transform: none; } }
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-bajo { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%2334c3b0' stroke-opacity='0.1' stroke-width='1'/%3E%3Cg fill='%2334c3b0' fill-opacity='0.22'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%2334c3b0' stroke-opacity='0.22' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-bajo ::selection { background: #34c3b0; color: #06202b; }
+:root:has(body.tema-bajo) { scrollbar-color: #34c3b0 rgba(0, 0, 0, .3); }
+.tema-bajo h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-bajo h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #34c3b0, transparent); opacity: .55; }
+.tema-bajo tr:hover td { filter: brightness(1.07); }
+.tema-bajo tr:hover td:first-child { box-shadow: inset 4px 0 0 #34c3b0; }
+.tema-bajo button:hover:not(:active) { transform: translateY(-1px); }
+.tema-bajo input:focus, .tema-bajo select:focus, .tema-bajo textarea:focus { box-shadow: 0 0 0 3px rgba(52,195,176,.3); }
+.tema-bajo li a:hover, .tema-bajo div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-bajo div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-bajo h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #34c3b0; opacity: .85; }
+.tema-bajo h1 { padding-bottom: 1rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 5Q15 -2 30 5T60 5' stroke='%2334c3b0' stroke-width='2' fill='none'/%3E%3C/svg%3E") repeat-x left bottom / 60px 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-bajo h1, .tema-bajo h2, .tema-bajo table, .tema-bajo div[style*="border"], .tema-bajo li a { animation: aparece .55s ease both; }
+  .tema-bajo h1::after { animation: flota 3.2s ease-in-out infinite; }
+
+}

@@ -29,8 +29,11 @@ $horarios = listarHorariosLibres($filtro);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reservar asesoría - Servicios Musicales</title>
+    <link rel="stylesheet" href="/servicios-musicales/estilos.css">
+    <link rel="stylesheet" href="/servicios-musicales/tema-clarinete.css">
+    <link rel="stylesheet" href="/servicios-musicales/marca.css">
 </head>
-<body>
+<body class="tema-clarinete">
     <h1>Reservar asesoría</h1>
     <p><a href="/servicios-musicales/panel_cliente.php">&larr; Volver al panel</a></p>
 

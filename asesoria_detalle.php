@@ -19,8 +19,11 @@ if (!$a) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Asesoría #<?php echo $id; ?> - Servicios Musicales</title>
+    <link rel="stylesheet" href="/servicios-musicales/estilos.css">
+    <link rel="stylesheet" href="/servicios-musicales/tema-clarinete.css">
+    <link rel="stylesheet" href="/servicios-musicales/marca.css">
 </head>
-<body>
+<body class="tema-clarinete">
     <h1>Asesoría #<?php echo $id; ?></h1>
     <p><a href="/servicios-musicales/panel_cliente.php">&larr; Volver al panel</a></p>
     <?php mostrarFlash(); ?>

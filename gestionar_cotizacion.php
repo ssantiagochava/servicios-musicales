@@ -57,8 +57,11 @@ $esMia = (int) $cot['empleado_id'] === $empleadoId;
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cotización <?php echo e($cot['numero_seguimiento']); ?> - Servicios Musicales</title>
+    <link rel="stylesheet" href="/servicios-musicales/estilos.css">
+    <link rel="stylesheet" href="/servicios-musicales/tema-saxo.css">
+    <link rel="stylesheet" href="/servicios-musicales/marca.css">
 </head>
-<body>
+<body class="tema-saxo">
     <h1>Cotización <?php echo e($cot['numero_seguimiento']); ?></h1>
     <p><a href="/servicios-musicales/bandeja_cotizaciones.php">&larr; Volver a la bandeja</a></p>
     <?php mostrarFlash(); ?>

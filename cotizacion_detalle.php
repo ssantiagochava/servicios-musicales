@@ -34,8 +34,11 @@ $vigente = $cot['estado'] === 'Enviada' && $cot['vigente_hasta'] >= date('Y-m-d'
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cotización <?php echo e($cot['numero_seguimiento']); ?> - Servicios Musicales</title>
+    <link rel="stylesheet" href="/servicios-musicales/estilos.css">
+    <link rel="stylesheet" href="/servicios-musicales/tema-acordeon.css">
+    <link rel="stylesheet" href="/servicios-musicales/marca.css">
 </head>
-<body>
+<body class="tema-acordeon">
     <h1>Cotización <?php echo e($cot['numero_seguimiento']); ?></h1>
     <p><a href="/servicios-musicales/panel_cliente.php">&larr; Volver al panel</a></p>
     <?php mostrarFlash(); ?>

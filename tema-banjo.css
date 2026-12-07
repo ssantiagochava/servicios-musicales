@@ -1,0 +1,113 @@
+/* ==========================================================
+   tema-banjo.css  -  Tema "Banjo" (panel del empleado): parche cremoso, aro de cobre y mezclilla
+   Uso:  <body class="tema-banjo">
+   Sin internet la tipografía cae a una letra del sistema sin romperse.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap");
+
+.tema-banjo {
+  --tinta: #f6ecdc; --fondo: #1f3552; --linea: #3b5578;
+  --acento: #e08a4b; --acento-fuerte: #ffb27a; --tinta-sobre-acento: #2a1305;
+  --error-fondo: #3a1318; --error-texto: #ffb3b9;
+  --fuente-titulos: "Fredoka", "Trebuchet MS", "Segoe UI", sans-serif;
+  --alto: 92px;
+  position: relative;
+  margin: 2rem auto 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto) + 2.2rem);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #e08a4b, 0 0 0 6px #0f1c2e, 0 0 46px 6px rgba(224,138,75,.2), 0 30px 60px rgba(0,0,0,.6);
+}
+/* Fondo del escenario (si el navegador no soporta :has, se ve la página sola) */
+:root:has(body.tema-banjo) { min-height: 100%; background: repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 14px), linear-gradient(180deg, #14233a, #0b1524); }
+
+.tema-banjo::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--alto);
+  border-radius: 10px 10px 0 0; border-bottom: 3px solid #e08a4b;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Ccircle cx='46' cy='46' r='45' fill='%238a4a1c'/%3E%3Ccircle cx='46' cy='46' r='43' fill='%23e0975a'/%3E%3Ccircle cx='46' cy='46' r='39' fill='%23b4672b'/%3E%3Ccircle cx='87.0' cy='46.0' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='85.0' cy='58.7' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='79.2' cy='70.1' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='70.1' cy='79.2' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='58.7' cy='85.0' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='46.0' cy='87.0' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='33.3' cy='85.0' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='21.9' cy='79.2' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='12.8' cy='70.1' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='7.0' cy='58.7' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='5.0' cy='46.0' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='7.0' cy='33.3' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='12.8' cy='21.9' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='21.9' cy='12.8' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='33.3' cy='7.0' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='46.0' cy='5.0' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='58.7' cy='7.0' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='70.1' cy='12.8' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='79.2' cy='21.9' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='85.0' cy='33.3' r='2' fill='%23f6e3c8'/%3E%3Ccircle cx='46' cy='46' r='35' fill='%23f6efdc'/%3E%3Ccircle cx='46' cy='46' r='35' fill='none' stroke='%23d9cdb2' stroke-width='1.5'/%3E%3Crect x='33' y='58' width='26' height='4' rx='2' fill='%235a3412'/%3E%3Cpath d='M46 62v12' stroke='%238d949d' stroke-width='3'/%3E%3C/svg%3E") calc(100% - 96px) 50% / 92px 92px no-repeat, linear-gradient(180deg, transparent 0 30px, #e9e4d6 30px 31px, transparent 31px 40px, #e9e4d6 40px 41px, transparent 41px 50px, #dcd6c6 50px 52px, transparent 52px 62px, #dcd6c6 62px 64px, transparent 64px) 0 0 / calc(100% - 50px) 100% no-repeat, radial-gradient(circle at 80px 46px, #f4efe0 0 5px, transparent 6px) 0 0 / 160px 100% repeat-x, repeating-linear-gradient(90deg, transparent 0 158px, #b9bec6 158px 161px) 0 18px / calc(100% - 50px) 56px no-repeat, linear-gradient(#1a120d, #2e1f14) 0 18px / calc(100% - 50px) 56px no-repeat, repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 2px, transparent 2px 12px), linear-gradient(#2d4a6e, #1b3152);
+}
+.tema-banjo::after {
+  content: "Musical Chorus"; white-space: pre; position: absolute;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--fuente-titulos); top: 26px; left: 1.6rem; height: 40px; padding: 0 1.5rem; font-size: 1.2rem; font-weight: 600; white-space: nowrap; color: #f6ecdc; border-radius: 999px; border: 2px dashed #e9c9a0; background: linear-gradient(#7a4a2a, #53301a); box-shadow: 0 3px 8px rgba(0,0,0,.5);
+}
+
+.tema-banjo h1 { display: flex; align-items: center; gap: .8rem; font-size: 2.4rem; font-weight: 600; letter-spacing: .02em; margin-bottom: 1.4rem; }
+.tema-banjo h1::before { content: ""; flex: none; width: 40px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(40 20 20)'%3E%3Crect x='18.5' y='0' width='3' height='20' fill='%23e9c9a0'/%3E%3Ccircle cx='20' cy='29' r='9.5' fill='%23c8793a'/%3E%3Ccircle cx='20' cy='29' r='7.3' fill='%23f6efdc'/%3E%3Crect x='16.5' y='31' width='7' height='1.8' fill='%235a3412'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain; }
+.tema-banjo h2 { color: #ffb27a; font-weight: 600; margin-top: 2.4rem; }
+.tema-banjo a { text-decoration-color: #ffb27a; }
+.tema-banjo label { margin-right: .5rem; }
+
+.tema-banjo table { border: 0; border-collapse: separate; border-spacing: 0; }
+.tema-banjo th { background: linear-gradient(#f0a366, #e08a4b 55%, #a85a24); color: #2a1305; font-weight: 700; border-bottom: 3px solid #f6ecdc; }
+.tema-banjo th:first-child { border-radius: 6px 0 0 0; } .tema-banjo th:last-child { border-radius: 0 6px 0 0; }
+.tema-banjo td { background: #27405f; border-bottom: 1px solid var(--linea); }
+.tema-banjo tr:nth-child(even) td { background: #2d4a6e; }
+.tema-banjo tr[style*="fdd"] td { background: var(--error-fondo) !important; }
+.tema-banjo tr[style*="777"] { opacity: .6; }
+.tema-banjo strong[style*="red"] { display: inline-block; padding: .05rem .5rem; margin-left: .3rem; color: #fff !important; background: #c4162a; border-radius: 4px; font-size: .85rem; }
+.tema-banjo p[style*="red"] { padding: .6rem 1rem; background: var(--error-fondo); border-left: 4px solid #c4162a; border-radius: 4px; color: var(--error-texto) !important; }
+
+.tema-banjo input[type="text"], .tema-banjo input[type="url"], .tema-banjo input[type="number"], .tema-banjo input[type="email"],
+.tema-banjo input[type="password"], .tema-banjo input[type="tel"], .tema-banjo input[type="date"], .tema-banjo input[type="time"],
+.tema-banjo select, .tema-banjo textarea { color: #f6ecdc; background: #142238; border: 1px solid #4a6a92; border-radius: 6px; color-scheme: dark; }
+.tema-banjo input:focus, .tema-banjo select:focus { border-color: #e08a4b; }
+.tema-banjo :focus-visible { outline: 3px solid #e08a4b; outline-offset: 2px; }
+
+.tema-banjo button {
+  font: inherit; font-weight: 700; color: #2a1305; padding: .45rem 1.15rem .5rem; margin: .15rem .2rem;
+  background: linear-gradient(#f0a366, #e08a4b 55%, #a85a24); border: 1px solid #5a2c0c; border-bottom: 5px solid #7a3d12; border-radius: 999px;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.tema-banjo button:hover { filter: brightness(1.1); }
+.tema-banjo button:active { transform: translateY(4px); border-bottom-width: 1px; }
+
+.tema-banjo h2 + ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); grid-auto-rows: 1fr; gap: .9rem; }
+.tema-banjo li { display: flex; }
+.tema-banjo li a { position: relative; display: flex; align-items: center; width: 100%; min-height: 84px; padding: .85rem 1rem .85rem 4.3rem; font-weight: 600; color: #f6ecdc; text-decoration: none; border-radius: 12px; border-left: 8px solid #e08a4b; background: linear-gradient(135deg, #2d4a6e, #243d5c); box-shadow: 0 5px 14px rgba(0,0,0,.35); transition: transform .2s, box-shadow .2s; }
+.tema-banjo li a::before { content: ""; position: absolute; left: .85rem; top: 50%; width: 40px; height: 40px; margin-top: -20px; background-repeat: no-repeat; background-position: center; background-size: contain; transition: transform .25s; }
+.tema-banjo li a:hover { box-shadow: 0 10px 22px rgba(0,0,0,.45); }
+.tema-banjo li a:hover::before { transform: rotate(-10deg) scale(1.15); }
+.tema-banjo h1 + p, .tema-banjo h1 + p + p { margin: .2rem 0; }
+.tema-banjo li a[href*="bandeja_cotizaciones"] { border-left-color: #e2b43c; }
+.tema-banjo li a[href*="bandeja_cotizaciones"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M25 5c-6-2-9 1-9 6v17c0 4-3 6-7 6' stroke='%23e2b43c' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M2 31h13l4 8H0z' fill='%23e2b43c'/%3E%3Ccircle cx='16' cy='13' r='2' fill='%2310261f'/%3E%3Ccircle cx='16' cy='21' r='2' fill='%2310261f'/%3E%3Ccircle cx='16' cy='28' r='1.6' fill='%2310261f'/%3E%3C/svg%3E"); }
+.tema-banjo li a[href*="gestion_alquileres"] { border-left-color: #f27b21; }
+.tema-banjo li a[href*="gestion_alquileres"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='29' rx='14' ry='5' fill='%23b5bcc4'/%3E%3Crect x='6' y='17' width='28' height='12' fill='%23f27b21'/%3E%3Cellipse cx='20' cy='17' rx='14' ry='5' fill='%23f8f4ea'/%3E%3Cpath d='M7 5l11 9M33 5l-11 9' stroke='%23e2b43c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.tema-banjo li a[href*="gestion_asesorias"] { border-left-color: #b8631f; }
+.tema-banjo li a[href*="gestion_asesorias"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(40 20 20)'%3E%3Crect x='18.6' y='4' width='2.8' height='16' fill='%231a120d'/%3E%3Ccircle cx='20' cy='3.2' r='2.8' fill='%23b8631f'/%3E%3Cellipse cx='20' cy='22' rx='5.8' ry='4.6' fill='%23b8631f'/%3E%3Cellipse cx='20' cy='29.5' rx='8.2' ry='7.2' fill='%23b8631f'/%3E%3Crect x='15' y='25' width='10' height='2.6' fill='%23fbf3e4'/%3E%3Cpath d='M17.5 28v6M22.5 28v6' stroke='%231a120d' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E"); }
+.tema-banjo li a[href*="agenda_asesorias"] { border-left-color: #2fae7e; }
+.tema-banjo li a[href*="agenda_asesorias"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M9 37V9c0-4 4-6 8-3 7 4 13 14 15 31z' fill='none' stroke='%23c9a227' stroke-width='3'/%3E%3Cpath d='M13 12v25M17 14v23M21 18v19M25 24v13M29 31v6' stroke='%231f6b4f' stroke-width='1.4'/%3E%3C/svg%3E"); }
+.tema-banjo li a[href*="gestion_uniformes"] { border-left-color: #34c3b0; }
+.tema-banjo li a[href*="gestion_uniformes"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(40 20 20)'%3E%3Crect x='18.3' y='0' width='3.4' height='22' fill='%23dcbb7c'/%3E%3Crect x='16.8' y='-1' width='6.4' height='5.5' rx='1' fill='%2334c3b0'/%3E%3Cellipse cx='20' cy='24' rx='6' ry='5' fill='%2334c3b0'/%3E%3Cellipse cx='20' cy='31.5' rx='9' ry='7.5' fill='%2334c3b0'/%3E%3Crect x='16' y='26' width='8' height='2' fill='%2306202b'/%3E%3Crect x='16' y='30' width='8' height='2' fill='%2306202b'/%3E%3C/g%3E%3C/svg%3E"); }
+
+@media (max-width: 720px) {
+  .tema-banjo { --alto: 70px; width: calc(100% - 1.5rem); }
+  .tema-banjo::after { transform: scale(.78); transform-origin: right top; }
+  .tema-banjo h1 { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-banjo button:active { transform: none; } }
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-banjo { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%23e08a4b' stroke-opacity='0.1' stroke-width='1'/%3E%3Cg fill='%23e08a4b' fill-opacity='0.22'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%23e08a4b' stroke-opacity='0.22' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-banjo ::selection { background: #e08a4b; color: #2a1305; }
+:root:has(body.tema-banjo) { scrollbar-color: #e08a4b rgba(0, 0, 0, .3); }
+.tema-banjo h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-banjo h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #e08a4b, transparent); opacity: .55; }
+.tema-banjo tr:hover td { filter: brightness(1.07); }
+.tema-banjo tr:hover td:first-child { box-shadow: inset 4px 0 0 #e08a4b; }
+.tema-banjo button:hover:not(:active) { transform: translateY(-1px); }
+.tema-banjo input:focus, .tema-banjo select:focus, .tema-banjo textarea:focus { box-shadow: 0 0 0 3px rgba(224,138,75,.3); }
+.tema-banjo li a:hover, .tema-banjo div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-banjo div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-banjo h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #e08a4b; opacity: .85; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-banjo h1, .tema-banjo h2, .tema-banjo table, .tema-banjo div[style*="border"], .tema-banjo li a { animation: aparece .55s ease both; }
+  .tema-banjo h1::after { animation: flota 3.2s ease-in-out infinite; }
+
+}

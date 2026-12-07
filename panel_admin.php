@@ -35,8 +35,11 @@ function tablaEstados(string $titulo, array $conteos): void
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Administrador - Servicios Musicales</title>
+    <link rel="stylesheet" href="/servicios-musicales/estilos.css">
+    <link rel="stylesheet" href="/servicios-musicales/tema-orquesta.css">
+    <link rel="stylesheet" href="/servicios-musicales/marca.css">
 </head>
-<body>
+<body class="tema-orquesta">
     <h1>Panel del Administrador</h1>
     <p>Bienvenido, <?php echo e($nombreUsuario); ?>. &middot; <a href="/servicios-musicales/perfil.php">Mi perfil</a></p>
     <?php if ($error !== ''): ?><p style="color: red;"><?php echo e($error); ?></p><?php endif; ?>

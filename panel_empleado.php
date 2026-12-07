@@ -13,8 +13,11 @@ $subtipoUsuario = $_SESSION['subtipo'] ?? '';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Empleado - Servicios Musicales</title>
+    <link rel="stylesheet" href="/servicios-musicales/estilos.css">
+    <link rel="stylesheet" href="/servicios-musicales/tema-banjo.css">
+    <link rel="stylesheet" href="/servicios-musicales/marca.css">
 </head>
-<body>
+<body class="tema-banjo">
     <h1>Panel del Empleado</h1>
     <p>Bienvenido, <?php echo htmlspecialchars($nombreUsuario, ENT_QUOTES, 'UTF-8'); ?> (Rol: <?php echo htmlspecialchars($rolUsuario, ENT_QUOTES, 'UTF-8'); ?>).</p>
 

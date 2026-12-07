@@ -1,0 +1,251 @@
+/* ==========================================================
+   tema-piano.css  -  Tema "Piano" (agregar / editar instrumentos)
+   Uso:  <body class="tema-piano">
+   Idea: la pantalla es la tapa de un piano de madera oscura; la página
+   es la hoja de música, con el nombre en placa dorada, un teclado de
+   verdad arriba y botones que son teclas (marfil = acción normal,
+   negra = activar/desactivar, tecla roja de fieltro = guardar).
+   Si no hay internet, la tipografía cae a Georgia sin romperse.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap");
+
+.tema-piano {
+  --ebano: #1e1c21;
+  --marfil: #fbfaf6;
+  --fieltro: #7a1f2b;
+  --fieltro-oscuro: #54141d;
+  --laton: #b08d4a;
+  --laton-claro: #e2c98a;
+  --nogal: #3a2218;
+
+  --tinta: var(--ebano);
+  --fondo: var(--marfil);
+  --linea: #d9d4c8;
+  --acento: var(--fieltro);
+  --acento-fuerte: var(--fieltro-oscuro);
+  --tinta-sobre-acento: var(--marfil);
+  --fuente-titulos: "Playfair Display", Georgia, "Times New Roman", serif;
+
+  --alto-placa: 56px;
+  --alto-teclado: 84px;
+
+  position: relative;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto-placa) + var(--alto-teclado) + 4px + 2rem);
+  border-radius: 10px;
+  /* marco de latón alrededor de la "hoja" */
+  box-shadow:
+    0 0 0 3px var(--laton),
+    0 0 0 6px var(--nogal),
+    0 28px 60px rgba(0, 0, 0, .55);
+}
+
+/* Madera de nogal con veta (si el navegador no soporta :has, se ve
+   la página blanca normal, sin romperse) */
+:root:has(body.tema-piano) {
+  background:
+    repeating-linear-gradient(91deg, transparent 0 9px, rgba(0, 0, 0, .16) 9px 10px, transparent 10px 23px),
+    repeating-linear-gradient(89deg, transparent 0 41px, rgba(255, 210, 150, .07) 41px 44px),
+    linear-gradient(180deg, #4a2b1c, #2e1a12);
+  min-height: 100%;
+}
+
+/* ---------- Placa dorada con el nombre ---------- */
+.tema-piano::before {
+  content: "Musical Chorus";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--alto-placa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.45rem;
+  letter-spacing: .06em;
+  color: var(--laton-claro);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .6);
+  background:
+    linear-gradient(90deg, transparent 0 calc(50% - 9rem), rgba(226, 201, 138, .5) calc(50% - 9rem) calc(50% - 9rem + 1px), transparent 0),
+    linear-gradient(90deg, transparent 0 calc(50% + 9rem - 1px), rgba(226, 201, 138, .5) calc(50% + 9rem - 1px) calc(50% + 9rem), transparent 0),
+    linear-gradient(#2a1710, #3a2218);
+  border-radius: 10px 10px 0 0;
+  border-bottom: 2px solid var(--laton);
+}
+
+/* ---------- Teclado: 7 blancas y 5 negras por octava ---------- */
+.tema-piano::after {
+  content: "";
+  position: absolute;
+  top: var(--alto-placa); left: 0; right: 0;
+  height: var(--alto-teclado);
+  border-bottom: 4px solid var(--fieltro);
+  background:
+    /* teclas negras (octava de 252px, 62% del alto) */
+    linear-gradient(90deg,
+      transparent 0 25px,  var(--ebano) 25px 47px,
+      transparent 47px 61px,  var(--ebano) 61px 83px,
+      transparent 83px 133px, var(--ebano) 133px 155px,
+      transparent 155px 169px, var(--ebano) 169px 191px,
+      transparent 191px 205px, var(--ebano) 205px 227px,
+      transparent 227px 252px) 0 0 / 252px 62% repeat-x,
+    /* separaciones entre teclas blancas */
+    repeating-linear-gradient(90deg, transparent 0 35px, #cfc9bb 35px 36px),
+    /* marfil */
+    linear-gradient(#ffffff, #ece7da);
+}
+
+/* ---------- Títulos ---------- */
+.tema-piano h1 {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font-size: 2.3rem;
+  font-weight: 700;
+  padding-bottom: .5rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 2px solid var(--laton);
+}
+/* clave de sol */
+.tema-piano h1::before {
+  content: "\1D11E";
+  font-family: "Segoe UI Symbol", "Noto Music", "Apple Symbols", serif;
+  font-weight: 400;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--laton);
+}
+
+.tema-piano h2 {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  color: var(--fieltro);
+  margin-top: 3rem;
+}
+/* piano de cola visto desde arriba */
+.tema-piano h2::before {
+  content: "";
+  flex: none;
+  width: 34px;
+  height: 25px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 32'%3E%3Cpath d='M3 3h17c14 0 21 6 21 14 0 8-8 12-17 12H3z' fill='%231e1c21'/%3E%3Crect x='3' y='3' width='7' height='26' fill='%23fbfaf6'/%3E%3Cpath d='M3 8.2h7M3 13.4h7M3 18.6h7M3 23.8h7' stroke='%231e1c21' stroke-width='.9'/%3E%3Cpath d='M18 9c6 0 12 3 12 8' stroke='%23b08d4a' stroke-width='1.4' fill='none'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+/* ---------- Tabla ---------- */
+.tema-piano table { border: 0; border-collapse: separate; border-spacing: 0; }
+.tema-piano th {
+  background: var(--ebano);
+  font-family: var(--fuente-titulos);
+  font-weight: 600;
+  border-bottom: 3px solid var(--laton);
+}
+.tema-piano th:first-child { border-radius: 6px 0 0 0; }
+.tema-piano th:last-child  { border-radius: 0 6px 0 0; }
+.tema-piano tr:nth-child(even) td { background: #f4f1e8; }
+.tema-piano td { border-bottom: 1px solid var(--linea); }
+.tema-piano td:first-child::before {
+  content: "\266A";
+  margin-right: .5rem;
+  color: var(--laton);
+  font-family: "Segoe UI Symbol", serif;
+}
+
+/* ---------- Botones = teclas ---------- */
+.tema-piano button,
+.tema-piano td a,
+.tema-piano .boton {
+  display: inline-block;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  padding: .42rem 1rem .5rem;
+  border-radius: 0 0 8px 8px;
+  cursor: pointer;
+}
+
+/* Tecla blanca: Editar */
+.tema-piano td a {
+  color: var(--ebano);
+  background: linear-gradient(#ffffff, #ece7da);
+  border: 1px solid #c9c3b4;
+  border-bottom-width: 6px;
+}
+.tema-piano td a:hover { border-color: var(--laton); color: var(--fieltro); }
+
+/* Tecla negra: Activar / Desactivar */
+.tema-piano td form button {
+  color: var(--marfil);
+  background: linear-gradient(#4a464f, var(--ebano) 55%, #0f0e11);
+  border: 1px solid #0f0e11;
+  border-bottom-width: 7px;
+  border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+}
+.tema-piano td form button:hover { background: linear-gradient(#5b4046, #2d1a1e 55%, #170f11); }
+
+/* Tecla de fieltro: Guardar */
+.tema-piano form:not([style]) button[type="submit"] {
+  color: var(--marfil);
+  background: linear-gradient(#a02c3c, var(--fieltro) 55%, var(--fieltro-oscuro));
+  border: 1px solid var(--fieltro-oscuro);
+  border-bottom: 6px solid var(--laton);
+  padding: .55rem 1.6rem .6rem;
+  font-size: 1.05rem;
+}
+.tema-piano form:not([style]) button[type="submit"]:hover { filter: brightness(1.1); }
+
+.tema-piano button:active,
+.tema-piano td a:active { border-bottom-width: 1px; transform: translateY(5px); }
+
+/* ---------- Campos ---------- */
+.tema-piano input[type="text"],
+.tema-piano input[type="url"],
+.tema-piano input[type="number"],
+.tema-piano select,
+.tema-piano textarea { border-color: #c9c3b4; background: #fff; }
+.tema-piano input:focus,
+.tema-piano select:focus,
+.tema-piano textarea:focus { border-color: var(--laton); }
+
+.tema-piano :focus-visible { outline: 3px solid var(--laton); outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .tema-piano { --alto-placa: 44px; --alto-teclado: 56px; width: calc(100% - 1.5rem); }
+  .tema-piano::before { font-size: 1.15rem; }
+  .tema-piano h1 { font-size: 1.7rem; }
+  .tema-piano h1::before { font-size: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tema-piano button:active, .tema-piano td a:active { transform: none; }
+}
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-piano { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%237a1f2b' stroke-opacity='0.16' stroke-width='1'/%3E%3Cg fill='%237a1f2b' fill-opacity='0.35'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%237a1f2b' stroke-opacity='0.35' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-piano ::selection { background: #7a1f2b; color: #fbfaf6; }
+:root:has(body.tema-piano) { scrollbar-color: #7a1f2b rgba(0, 0, 0, .3); }
+.tema-piano h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-piano h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #7a1f2b, transparent); opacity: .55; }
+.tema-piano tr:hover td { filter: brightness(1.07); }
+.tema-piano tr:hover td:first-child { box-shadow: inset 4px 0 0 #7a1f2b; }
+.tema-piano button:hover:not(:active) { transform: translateY(-1px); }
+.tema-piano input:focus, .tema-piano select:focus, .tema-piano textarea:focus { box-shadow: 0 0 0 3px rgba(176,141,74,.35); }
+.tema-piano li a:hover, .tema-piano div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-piano div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-piano h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #7a1f2b; opacity: .85; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-piano h1, .tema-piano h2, .tema-piano table, .tema-piano div[style*="border"], .tema-piano li a { animation: aparece .55s ease both; }
+  .tema-piano h1::after { animation: flota 3.2s ease-in-out infinite; }
+
+}
