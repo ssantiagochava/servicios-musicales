@@ -199,7 +199,7 @@ function solicitarAlquiler(int $clienteId, int $instrumentoId, string $inicio, s
 
         if (unidadesLibres($pdo, $instrumentoId, (int) $inst['existencias'], $inicio, $fin) < 1) {
             $pdo->rollBack();
-            return ['ok' => false, 'errores' => ['No hay existencias de este instrumento en esas fechas. Prueba con otro periodo.']];
+            return ['ok' => false, 'errores' => ['No hay disponibilidad para esas fechas. Prueba con otro periodo.']];
         }
 
         $costo = calcularCosto($inst, $inicio, $fin);
@@ -295,7 +295,7 @@ function transicionAlquiler(int $id, string $desde, string $hacia, int $usuarioI
             $pdo->prepare('SELECT id FROM instrumentos WHERE id = :i FOR UPDATE')->execute([':i' => $a['instrumento_id']]);
             if (unidadesLibres($pdo, (int) $a['instrumento_id'], (int) $a['existencias'], $a['fecha_inicio'], $a['fecha_fin'], $id) < 1) {
                 $pdo->rollBack();
-                return ['ok' => false, 'error' => 'Ya no hay existencias para esas fechas; no se puede aprobar.'];
+                return ['ok' => false, 'error' => 'No hay disponibilidad para esas fechas; no se puede aprobar.'];
             }
         }
 

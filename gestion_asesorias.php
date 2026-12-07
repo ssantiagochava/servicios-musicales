@@ -61,7 +61,7 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
         <div style="border: 1px solid #999; padding: 10px; margin-bottom: 12px; max-width: 760px;">
             <p><strong>#<?php echo (int) $a['id']; ?> &mdash; <?php echo e($a['tipo']); ?></strong> (<?php echo e($a['modalidad']); ?>)<br>
                Cliente: <?php echo e($a['cliente']); ?><br>
-               Cuándo: <?php echo e($a['fecha']); ?>, <?php echo e(substr($a['hora_inicio'], 0, 5)); ?> - <?php echo e(substr($a['hora_fin'], 0, 5)); ?><br>
+               Cuándo: <?php echo fechaCR($a['fecha']); ?>, <?php echo e(substr($a['hora_inicio'], 0, 5)); ?> - <?php echo e(substr($a['hora_fin'], 0, 5)); ?><br>
                Estado: <strong><?php echo e($a['estado']); ?></strong><?php echo $a['responsable'] ? ' &middot; Responsable: ' . e($a['responsable']) : ''; ?></p>
             <?php if ($a['notas']): ?><p>Comentarios del cliente: <?php echo e($a['notas']); ?></p><?php endif; ?>
             <?php if ($a['modalidad'] === 'Virtual' && $a['enlace_reunion']): ?>
@@ -88,11 +88,11 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
                 <?php echo csrfCampo(); ?>
                 <input type="hidden" name="accion" value="reprogramar">
                 <input type="hidden" name="id" value="<?php echo (int) $a['id']; ?>">
-                <select name="nuevo_horario" required>
+                <select name="nuevo_horario" required aria-label="Nuevo horario">
                     <option value="">Reprogramar a...</option>
                     <?php foreach ($libres as $h): ?>
                         <?php if ($h['modalidad'] === $a['modalidad']): ?>
-                            <option value="<?php echo (int) $h['id']; ?>"><?php echo e($h['fecha']); ?> <?php echo e(substr($h['hora_inicio'], 0, 5)); ?>-<?php echo e(substr($h['hora_fin'], 0, 5)); ?></option>
+                            <option value="<?php echo (int) $h['id']; ?>"><?php echo fechaCR($h['fecha']); ?> <?php echo e(substr($h['hora_inicio'], 0, 5)); ?>-<?php echo e(substr($h['hora_fin'], 0, 5)); ?></option>
                         <?php endif; ?>
                     <?php endforeach; ?>
                 </select>
@@ -104,7 +104,7 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
                     <?php echo csrfCampo(); ?>
                     <input type="hidden" name="accion" value="enlace">
                     <input type="hidden" name="id" value="<?php echo (int) $a['id']; ?>">
-                    <input type="url" name="enlace" size="45" maxlength="255" placeholder="https://..." value="<?php echo e($a['enlace_reunion']); ?>" required>
+                    <input type="url" name="enlace" aria-label="Enlace de la reunión virtual" size="45" maxlength="255" placeholder="https://..." value="<?php echo e($a['enlace_reunion']); ?>" required>
                     <button type="submit">Guardar enlace</button>
                 </form>
             <?php endif; ?>

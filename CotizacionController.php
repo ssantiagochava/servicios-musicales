@@ -24,8 +24,12 @@ function crearCotizacion(int $clienteId, string $tipo, string $descripcion, arra
         if ($desc === '' && ($cant === '' || $cant === null)) {
             continue; // fila vacía
         }
-        if ($desc === '' || !ctype_digit((string) $cant) || (int) $cant < 1) {
-            $errores[] = 'Cada ítem necesita una descripción y una cantidad mayor que cero.';
+        if ($desc === '') {
+            $errores[] = 'Cada ítem necesita una descripción.';
+            break;
+        }
+        if (!ctype_digit((string) $cant) || (int) $cant < 1) {
+            $errores[] = 'La cantidad debe ser mayor que cero.';
             break;
         }
         $validos[] = [

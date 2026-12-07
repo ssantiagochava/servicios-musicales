@@ -67,7 +67,7 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
                Cliente: <?php echo e($p['cliente']); ?><br>
                Cantidad total: <?php echo (int) $p['cantidad_total']; ?> uniformes<br>
                Estado: <strong><?php echo e($p['estado']); ?></strong><br>
-               Entrega estimada: <?php echo $p['fecha_estimada_entrega'] ? e($p['fecha_estimada_entrega']) : 'sin definir'; ?></p>
+               Entrega estimada: <?php echo $p['fecha_estimada_entrega'] ? fechaCR($p['fecha_estimada_entrega']) : 'sin definir'; ?></p>
 
             <p>Tallas:
                 <?php if (empty($p['tallas'])): ?>
@@ -107,8 +107,8 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
                         <p>La suma debe ser <?php echo (int) $p['cantidad_total']; ?>.</p>
                         <?php foreach (filasTallasFormulario($p['tallas']) as $i => $f): ?>
                             <div>
-                                <input type="text" name="talla[<?php echo $i; ?>]" maxlength="10" size="6" placeholder="Talla" value="<?php echo e($f['talla']); ?>">
-                                <input type="number" name="cantidad[<?php echo $i; ?>]" min="1" placeholder="Cantidad" value="<?php echo e($f['cantidad']); ?>">
+                                <input type="text" name="talla[<?php echo $i; ?>]" aria-label="Talla <?php echo $i + 1; ?>" maxlength="10" size="6" placeholder="Talla" value="<?php echo e($f['talla']); ?>">
+                                <input type="number" name="cantidad[<?php echo $i; ?>]" aria-label="Cantidad de la talla <?php echo $i + 1; ?>" min="1" placeholder="Cantidad" value="<?php echo e($f['cantidad']); ?>">
                             </div>
                         <?php endforeach; ?>
                         <button type="submit">Guardar tallas</button>

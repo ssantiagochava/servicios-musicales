@@ -140,6 +140,7 @@ También se puede crear un cliente nuevo en `http://localhost/servicios-musicale
 - Token CSRF en todos los formularios que modifican datos (RNF-04).
 - Mensaje de login genérico que no revela si falló el correo o la contraseña (RF-02).
 - Expiración de sesión por inactividad y cookie de sesión `HttpOnly` y `SameSite=Lax` (RNF-05).
+- Cabeceras `X-Frame-Options`, `X-Content-Type-Options` y `Referrer-Policy` en todas las páginas.
 - Credenciales fuera del repositorio mediante `config.php` ignorado por git (RNF-18).
 - Transacciones y bloqueo de filas (`FOR UPDATE`) en reservas y alquileres para evitar dobles reservas (RNF-17).
 
@@ -153,7 +154,8 @@ Proyecto Programado/
 │   └── migracion_02_asesorias.sql  Solo para bases creadas con la primera versión
 ├── config.example.php              Plantilla de conexión (copiar a config.php)
 ├── database.php                    Conexión PDO
-├── sesion.php                      Inicio de sesión PHP y plazo de inactividad
+├── sesion.php                      Inicio de sesión PHP, plazo de inactividad y cabeceras de seguridad
+├── tiempo.php                      Zona horaria única (America/Costa_Rica) para PHP y MySQL
 ├── helpers.php                     Escape HTML, CSRF y mensajes entre páginas
 ├── historial.php                   Registro de cambios de estado
 ├── auth_guard.php                  Control de sesión y de acceso por rol
@@ -164,6 +166,7 @@ Proyecto Programado/
 ├── UsuarioController.php           Lógica de cuentas de empleados y activación
 ├── UniformeController.php          Lógica de pedidos de uniformes, tallas y estados
 ├── ResumenController.php           Datos del panel general del administrador
+├── SeguimientoController.php       Solicitudes del cliente para su panel de seguimiento
 ├── login.php, registro.php, logout.php, index.php
 ├── panel_cliente.php, panel_empleado.php, panel_admin.php
 ├── cotizacion_*.php, bandeja_cotizaciones.php, gestionar_cotizacion.php
@@ -171,10 +174,46 @@ Proyecto Programado/
 ├── asesoria_*.php, admin_horarios.php, gestion_asesorias.php, agenda_asesorias.php
 ├── gestion_uniformes.php, uniforme_detalle.php
 ├── perfil.php
-└── admin_usuarios.php
+├── admin_usuarios.php
+├── docs/                           Plan de pruebas, matriz requisito-prueba, defectos y revisión de seguridad
+└── tests/                          Suite de pruebas de aceptación (php tests/run.php)
 ```
 
 Los controladores (`*Controller.php`) concentran la lógica y el acceso a datos; las páginas solo validan el acceso, reciben el formulario y muestran el resultado (RNF-13).
+
+## Respaldo y restauración de la base de datos
+
+Respaldo (genera un archivo `.sql` con todo el esquema y los datos):
+
+```powershell
+mysqldump -u root -p --routines --single-transaction servicios_musicales > respaldo_servicios_musicales.sql
+```
+
+Restauración, en la misma máquina o en otra con MySQL 8 (crea la base si no existe y luego carga el archivo):
+
+```powershell
+mysql -u root -p -e "CREATE DATABASE IF NOT EXISTS servicios_musicales CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci"
+mysql -u root -p servicios_musicales < respaldo_servicios_musicales.sql
+```
+
+Si `mysqldump` o `mysql` no están en el PATH, usa la ruta completa de la instalación (por ejemplo `C:\Program Files\MySQL\MySQL Server 8.0\bin\`). El respaldo contiene datos personales: guárdalo fuera del repositorio.
+
+## Pruebas automatizadas
+
+La carpeta `tests/` contiene una suite de pruebas de aceptación ligada a los requisitos del informe. Cada caso lleva su id y los requisitos que verifica.
+
+```powershell
+php tests/run.php                  # corre todos los casos
+php tests/run.php --filtro=RF-33   # solo los casos de un requisito (o de un prefijo de id, p. ej. ASE)
+```
+
+- Usa una base **aparte** (`servicios_musicales_test`, que crea y borra sola) y un servidor PHP temporal en `127.0.0.1:8085`, así que **no toca tus datos reales**. Solo necesita el `config.php` con acceso a MySQL.
+- Genera `tests/resultados/ultima-ejecucion.md` y la matriz `docs/matriz-requisito-prueba.md`.
+- El plan, el registro de defectos y la revisión de seguridad están en la carpeta `docs/`.
+
+## Zona horaria
+
+La aplicación fija la zona `America/Costa_Rica` (UTC-6, sin horario de verano) en PHP y en cada conexión a MySQL (`tiempo.php`), para que «hoy» sea el mismo día para ambos sin depender de la configuración del servidor.
 
 ## Solución de problemas
 
@@ -192,4 +231,6 @@ Los controladores (`*Controller.php`) concentran la lógica y el acceso a datos;
 - Las pantallas usan HTML básico, sin hoja de estilos propia.
 - Las fotos de los instrumentos se registran como enlace (http/https), no como archivo subido.
 - Una cotización se marca "Vencida" cuando el cliente intenta aceptarla fuera de vigencia; no hay un proceso automático.
-- No hay pruebas automatizadas; el flujo se verificó con pruebas manuales y scripts de peticiones HTTP.
+- Las pruebas automáticas (100 casos) cubren los flujos, la seguridad y la calidad verificable por máquina. La carga con 20 usuarios, los tres navegadores, la usabilidad con usuarios y el contraste son pruebas manuales pendientes (`docs/plan-de-pruebas.md`, sección 11).
+- Solo el formulario de registro muestra cada error junto a su campo; en los demás formularios los mensajes salen en una lista sobre el formulario (`DEF-07` en `docs/registro-defectos.md`).
+- No hay límite de intentos de inicio de sesión ni HTTPS en el entorno de demostración (riesgos R-01 y R-02 en `docs/revision-codigo-seguridad.md`).

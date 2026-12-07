@@ -69,7 +69,7 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
                     <td><?php echo e($c['tipo']); ?></td>
                     <td><?php echo e($c['estado']); ?></td>
                     <td><?php echo e($c['responsable']); ?></td>
-                    <td><?php echo e($c['creado_en']); ?></td>
+                    <td><?php echo fechaHoraCR($c['creado_en']); ?></td>
                     <td><a href="/servicios-musicales/gestionar_cotizacion.php?id=<?php echo (int) $c['id']; ?>">Abrir</a></td>
                 </tr>
             <?php endforeach; ?>

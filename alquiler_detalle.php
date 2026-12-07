@@ -27,19 +27,19 @@ $vencido = $a['estado'] === 'Entregado' && $a['fecha_fin'] < date('Y-m-d');
     <?php mostrarFlash(); ?>
 
     <p><strong>Instrumento:</strong> <?php echo e($a['instrumento']); ?><br>
-       <strong>Periodo:</strong> <?php echo e($a['fecha_inicio']); ?> al <?php echo e($a['fecha_fin']); ?><br>
+       <strong>Periodo:</strong> <?php echo fechaCR($a['fecha_inicio']); ?> al <?php echo fechaCR($a['fecha_fin']); ?><br>
        <strong>Estado:</strong> <?php echo e($a['estado']); ?><?php echo $vencido ? ' <span style="color:red;">(vencido: devuélvelo lo antes posible)</span>' : ''; ?><br>
        <strong>Costo estimado:</strong> ₡<?php echo number_format((float) $a['costo_estimado'], 2, ',', '.'); ?></p>
     <?php if ($a['estado'] === 'Rechazado'): ?>
         <p style="color: red;"><strong>Motivo del rechazo:</strong> <?php echo e($a['motivo_rechazo']); ?></p>
     <?php endif; ?>
-    <?php if ($a['entregado_en']): ?><p><strong>Entregado:</strong> <?php echo e($a['entregado_en']); ?></p><?php endif; ?>
-    <?php if ($a['devuelto_en']): ?><p><strong>Devuelto:</strong> <?php echo e($a['devuelto_en']); ?> (<?php echo e($a['condicion_devolucion']); ?>)</p><?php endif; ?>
+    <?php if ($a['entregado_en']): ?><p><strong>Entregado:</strong> <?php echo fechaHoraCR($a['entregado_en']); ?></p><?php endif; ?>
+    <?php if ($a['devuelto_en']): ?><p><strong>Devuelto:</strong> <?php echo fechaHoraCR($a['devuelto_en']); ?> (<?php echo e($a['condicion_devolucion']); ?>)</p><?php endif; ?>
 
     <h2>Historial de estados</h2>
     <ul>
         <?php foreach ($a['historial'] as $h): ?>
-            <li><?php echo e($h['cambiado_en']); ?> &mdash;
+            <li><?php echo fechaHoraCR($h['cambiado_en']); ?> &mdash;
                 <?php echo $h['estado_anterior'] ? e($h['estado_anterior']) . ' &rarr; ' : ''; ?><?php echo e($h['estado_nuevo']); ?>
                 (<?php echo e($h['usuario']); ?>)</li>
         <?php endforeach; ?>

@@ -13,3 +13,6 @@ desktop.ini
 
 # Registros
 *.log
+
+# Registro del servidor temporal de la suite de pruebas
+tests/resultados/servidor.log

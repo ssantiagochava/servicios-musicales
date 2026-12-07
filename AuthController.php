@@ -38,7 +38,8 @@ function autenticarUsuario(string $correo, string $password): array
 }
 
 /**
- * Crea una cuenta con rol Cliente (RF-01). Devuelve ['ok'=>bool, 'errores'=>string[]].
+ * Crea una cuenta con rol Cliente (RF-01). Devuelve ['ok'=>bool, 'errores'=>[campo => mensaje]];
+ * la clave 'general' agrupa los errores que no pertenecen a un campo.
  */
 function registrarCliente(string $nombre, string $correo, string $telefono, string $tipoCliente, string $password): array
 {
@@ -48,7 +49,7 @@ function registrarCliente(string $nombre, string $correo, string $telefono, stri
         $existe = $pdo->prepare('SELECT 1 FROM usuarios WHERE correo = :correo');
         $existe->execute([':correo' => $correo]);
         if ($existe->fetchColumn()) {
-            return ['ok' => false, 'errores' => ['Este correo electrónico ya está registrado.']];
+            return ['ok' => false, 'errores' => ['correo' => 'Este correo ya está registrado.']];
         }
 
         $stmt = $pdo->prepare(
@@ -65,10 +66,10 @@ function registrarCliente(string $nombre, string $correo, string $telefono, stri
     } catch (PDOException $e) {
         // 23000 = violación de UNIQUE (dos registros simultáneos con el mismo correo)
         if ($e->getCode() === '23000') {
-            return ['ok' => false, 'errores' => ['Este correo electrónico ya está registrado.']];
+            return ['ok' => false, 'errores' => ['correo' => 'Este correo ya está registrado.']];
         }
         error_log('Registro: ' . $e->getMessage());
-        return ['ok' => false, 'errores' => ['No se pudo completar el registro. Intenta más tarde.']];
+        return ['ok' => false, 'errores' => ['general' => 'No se pudo completar el registro. Intenta más tarde.']];
     }
 
     return ['ok' => true, 'errores' => []];
