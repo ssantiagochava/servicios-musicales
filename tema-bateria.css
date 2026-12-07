@@ -1,0 +1,95 @@
+/* ==========================================================
+   tema-bateria.css  -  Tema "Batería" (entregas y devoluciones): parches, platillos y baquetas
+   Uso:  <body class="tema-bateria">
+   Sin internet la tipografía cae a una letra del sistema sin romperse.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Anton&display=swap");
+
+.tema-bateria {
+  --tinta: #f4efe6; --fondo: #231f1d; --linea: #433b36;
+  --acento: #f27b21; --acento-fuerte: #ffa05a; --tinta-sobre-acento: #1a0d03;
+  --error-fondo: #3a1318; --error-texto: #ffb3b9;
+  --fuente-titulos: "Anton", Impact, "Arial Narrow Bold", sans-serif;
+  --alto: 134px;
+  position: relative;
+  margin: 2rem auto 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto) + 2.2rem);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #b5bcc4, 0 0 0 6px #0f0d0c, 0 0 46px 6px rgba(242,123,33,.22), 0 30px 60px rgba(0,0,0,.6);
+}
+/* Fondo del escenario (si el navegador no soporta :has, se ve la página sola) */
+:root:has(body.tema-bateria) { min-height: 100%; background: radial-gradient(circle at 50% 0%, #4a2a16, #0f0d0c 70%); }
+
+.tema-bateria::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--alto);
+  border-radius: 10px 10px 0 0; border-bottom: 3px solid #f27b21;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 140'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f8e49a'/%3E%3Cstop offset='1' stop-color='%23b58a1e'/%3E%3C/linearGradient%3E%3ClinearGradient id='o' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%23b8520c'/%3E%3Cstop offset='.5' stop-color='%23ff8a2e'/%3E%3Cstop offset='1' stop-color='%23b8520c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='%238d949d' stroke-width='3'%3E%3Cpath d='M80 40v100M565 60v80M200 74v66M440 74v66'/%3E%3C/g%3E%3Cellipse cx='80' cy='38' rx='66' ry='9' fill='url(%23g)' stroke='%237a5a10'/%3E%3Ccircle cx='80' cy='38' r='4' fill='%237a5a10'/%3E%3Cellipse cx='565' cy='54' rx='54' ry='7' fill='url(%23g)' stroke='%237a5a10'/%3E%3Cellipse cx='565' cy='63' rx='54' ry='7' fill='url(%23g)' stroke='%237a5a10'/%3E%3Crect x='148' y='72' width='104' height='36' fill='url(%23o)'/%3E%3Cellipse cx='200' cy='108' rx='52' ry='9' fill='%23ff8a2e'/%3E%3Cellipse cx='200' cy='72' rx='52' ry='11' fill='%23fbf8f1' stroke='%23c9ced5' stroke-width='4'/%3E%3Crect x='388' y='72' width='104' height='36' fill='url(%23o)'/%3E%3Cellipse cx='440' cy='108' rx='52' ry='9' fill='%23ff8a2e'/%3E%3Cellipse cx='440' cy='72' rx='52' ry='11' fill='%23fbf8f1' stroke='%23c9ced5' stroke-width='4'/%3E%3Ccircle cx='320' cy='112' r='60' fill='%23b5bcc4'/%3E%3Ccircle cx='320' cy='112' r='55' fill='url(%23o)'/%3E%3Ccircle cx='320' cy='112' r='47' fill='%23fbf8f1'/%3E%3Ccircle cx='320' cy='112' r='47' fill='none' stroke='%23dfe3e8' stroke-width='3'/%3E%3Cg fill='%23b5bcc4'%3E%3Ccircle cx='320' cy='50' r='3'/%3E%3Ccircle cx='262' cy='70' r='3'/%3E%3Ccircle cx='378' cy='70' r='3'/%3E%3C/g%3E%3Cpath d='M258 14l70 56M382 14l-70 56' stroke='%23e9d2a0' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='258' cy='14' r='6' fill='%23e9d2a0'/%3E%3Ccircle cx='382' cy='14' r='6' fill='%23e9d2a0'/%3E%3C/svg%3E") 50% 100% / auto 100% no-repeat, radial-gradient(circle at 50% 120%, #6a3510, transparent 70%), linear-gradient(#2c2623, #171413);
+}
+.tema-bateria::after {
+  content: "Musical\A Chorus"; white-space: pre; position: absolute;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--fuente-titulos); top: calc(var(--alto) - 70px); left: 50%; margin-left: -50px; width: 100px; height: 52px; font-size: .95rem; line-height: 1.05; color: #1a1a1a; border-radius: 50%; background: transparent;
+}
+
+.tema-bateria h1 { display: flex; align-items: center; gap: .8rem; font-size: 2.4rem; font-weight: 400; letter-spacing: .02em; margin-bottom: 1.4rem; }
+.tema-bateria h1::before { content: ""; flex: none; width: 40px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cellipse cx='20' cy='29' rx='14' ry='5' fill='%23b5bcc4'/%3E%3Crect x='6' y='17' width='28' height='12' fill='%23f27b21'/%3E%3Cellipse cx='20' cy='17' rx='14' ry='5' fill='%23f8f4ea'/%3E%3Cpath d='M7 5l11 9M33 5l-11 9' stroke='%23e2b43c' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain; }
+.tema-bateria h2 { color: #ffa05a; font-weight: 400; margin-top: 2.4rem; }
+.tema-bateria a { text-decoration-color: #ffa05a; }
+.tema-bateria label { margin-right: .5rem; }
+
+.tema-bateria table { border: 0; border-collapse: separate; border-spacing: 0; }
+.tema-bateria th { background: linear-gradient(#eef1f3, #c4cad1 55%, #a0a7b0); color: #1a1a1a; font-weight: 700; border-bottom: 3px solid #f27b21; }
+.tema-bateria th:first-child { border-radius: 6px 0 0 0; } .tema-bateria th:last-child { border-radius: 0 6px 0 0; }
+.tema-bateria td { background: #2a2522; border-bottom: 1px solid var(--linea); }
+.tema-bateria tr:nth-child(even) td { background: #312b27; }
+.tema-bateria tr[style*="fdd"] td { background: var(--error-fondo) !important; }
+.tema-bateria tr[style*="777"] { opacity: .6; }
+.tema-bateria strong[style*="red"] { display: inline-block; padding: .05rem .5rem; margin-left: .3rem; color: #fff !important; background: #c4162a; border-radius: 4px; font-size: .85rem; }
+.tema-bateria p[style*="red"] { padding: .6rem 1rem; background: var(--error-fondo); border-left: 4px solid #c4162a; border-radius: 4px; color: var(--error-texto) !important; }
+
+.tema-bateria input[type="text"], .tema-bateria input[type="url"], .tema-bateria input[type="number"], .tema-bateria input[type="email"],
+.tema-bateria input[type="password"], .tema-bateria input[type="tel"], .tema-bateria input[type="date"], .tema-bateria input[type="time"],
+.tema-bateria select, .tema-bateria textarea { color: #f4efe6; background: #141110; border: 1px solid #5a4f48; border-radius: 6px; color-scheme: dark; }
+.tema-bateria input:focus, .tema-bateria select:focus { border-color: #f27b21; }
+.tema-bateria :focus-visible { outline: 3px solid #f27b21; outline-offset: 2px; }
+
+.tema-bateria button {
+  font: inherit; font-weight: 700; color: #1a0d03; padding: .45rem 1.15rem .5rem; margin: .15rem .2rem;
+  background: linear-gradient(#ffa05a, #f27b21 55%, #c25a10); border: 1px solid #4a1f04; border-bottom: 5px solid #7a3407; border-radius: 999px;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.tema-bateria button:hover { filter: brightness(1.1); }
+.tema-bateria button:active { transform: translateY(4px); border-bottom-width: 1px; }
+
+@media (max-width: 720px) {
+  .tema-bateria { --alto: 100px; width: calc(100% - 1.5rem); }
+  .tema-bateria::after { transform: scale(.78); transform-origin: right top; }
+  .tema-bateria h1 { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-bateria button:active { transform: none; } }
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-bateria { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%23f27b21' stroke-opacity='0.1' stroke-width='1'/%3E%3Cg fill='%23f27b21' fill-opacity='0.22'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%23f27b21' stroke-opacity='0.22' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-bateria ::selection { background: #f27b21; color: #1a0d03; }
+:root:has(body.tema-bateria) { scrollbar-color: #f27b21 rgba(0, 0, 0, .3); }
+.tema-bateria h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-bateria h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #f27b21, transparent); opacity: .55; }
+.tema-bateria tr:hover td { filter: brightness(1.07); }
+.tema-bateria tr:hover td:first-child { box-shadow: inset 4px 0 0 #f27b21; }
+.tema-bateria button:hover:not(:active) { transform: translateY(-1px); }
+.tema-bateria input:focus, .tema-bateria select:focus, .tema-bateria textarea:focus { box-shadow: 0 0 0 3px rgba(242,123,33,.3); }
+.tema-bateria li a:hover, .tema-bateria div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-bateria div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-bateria h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #f27b21; opacity: .85; }
+.tema-bateria button:active { box-shadow: 0 0 0 7px rgba(242,123,33,.3); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-bateria h1, .tema-bateria h2, .tema-bateria table, .tema-bateria div[style*="border"], .tema-bateria li a { animation: aparece .55s ease both; }
+  .tema-bateria h1::after { animation: flota 3.2s ease-in-out infinite; }
+
+}

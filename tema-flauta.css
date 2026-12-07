@@ -1,0 +1,95 @@
+/* ==========================================================
+   tema-flauta.css  -  Tema "Flauta" (horarios de asesoría): plata y azul claro
+   Uso:  <body class="tema-flauta">
+   Sin internet la tipografía cae a una letra del sistema sin romperse.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap");
+
+.tema-flauta {
+  --tinta: #12303f; --fondo: #f4f9fc; --linea: #cfe0ea;
+  --acento: #2b7fa6; --acento-fuerte: #1d5f80; --tinta-sobre-acento: #ffffff;
+  --error-fondo: #fdecea; --error-texto: #7a1712;
+  --fuente-titulos: "Cormorant Garamond", Georgia, serif;
+  --alto: 92px;
+  position: relative;
+  margin: 2rem auto 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto) + 2.2rem);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #b6c1cb, 0 0 0 6px #5b7384, 0 24px 50px rgba(10,40,60,.45);
+}
+/* Fondo del escenario (si el navegador no soporta :has, se ve la página sola) */
+:root:has(body.tema-flauta) { min-height: 100%; background: radial-gradient(circle at 20% 0%, #2b5d7a, #0e2230 70%); }
+
+.tema-flauta::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--alto);
+  border-radius: 10px 10px 0 0; border-bottom: 3px solid #5b7384;
+  background: radial-gradient(circle at 45px 46px, #f0f4f7 0 8px, #44525e 8px 10px, transparent 11px) 0 0 / 90px 100% repeat-x, linear-gradient(180deg, #7d8995 0, #f6f9fb 28%, #b6c1cb 62%, #6d7985 100%) 0 28px / 100% 36px no-repeat, linear-gradient(#cfe8f5, #8fc3de);
+}
+.tema-flauta::after {
+  content: "Musical Chorus"; white-space: pre; position: absolute;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--fuente-titulos); top: 26px; right: 1.6rem; height: 40px; padding: 0 1.4rem; font-size: 1.35rem; font-weight: 700; color: #12303f; border-radius: 30px; border: 2px solid #5b7384; background: linear-gradient(#f6f9fb, #b6c1cb); box-shadow: 0 3px 8px rgba(0,0,0,.4);
+}
+
+.tema-flauta h1 { display: flex; align-items: center; gap: .8rem; font-size: 2.4rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 1.4rem; }
+.tema-flauta h1::before { content: ""; flex: none; width: 40px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(-35 20 20)'%3E%3Crect x='0' y='16.5' width='40' height='7' rx='3.5' fill='%23b6c1cb'/%3E%3Ccircle cx='9' cy='20' r='1.9' fill='%232b7fa6'/%3E%3Ccircle cx='16' cy='20' r='1.9' fill='%232b7fa6'/%3E%3Ccircle cx='23' cy='20' r='1.9' fill='%232b7fa6'/%3E%3Ccircle cx='30' cy='20' r='1.9' fill='%232b7fa6'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain; }
+.tema-flauta h2 { color: #1d5f80; font-weight: 700; margin-top: 2.4rem; }
+.tema-flauta a { text-decoration-color: #1d5f80; }
+.tema-flauta label { margin-right: .5rem; }
+
+.tema-flauta table { border: 0; border-collapse: separate; border-spacing: 0; }
+.tema-flauta th { background: linear-gradient(#2f6f90, #256a8a 55%, #1d5f80); color: #ffffff; font-weight: 700; border-bottom: 3px solid #b6c1cb; }
+.tema-flauta th:first-child { border-radius: 6px 0 0 0; } .tema-flauta th:last-child { border-radius: 0 6px 0 0; }
+.tema-flauta td { background: #ffffff; border-bottom: 1px solid var(--linea); }
+.tema-flauta tr:nth-child(even) td { background: #eef6fa; }
+.tema-flauta tr[style*="fdd"] td { background: var(--error-fondo) !important; }
+.tema-flauta tr[style*="777"] { opacity: .6; }
+.tema-flauta strong[style*="red"] { display: inline-block; padding: .05rem .5rem; margin-left: .3rem; color: #fff !important; background: #c4162a; border-radius: 4px; font-size: .85rem; }
+.tema-flauta p[style*="red"] { padding: .6rem 1rem; background: var(--error-fondo); border-left: 4px solid #c4162a; border-radius: 4px; color: var(--error-texto) !important; }
+
+.tema-flauta input[type="text"], .tema-flauta input[type="url"], .tema-flauta input[type="number"], .tema-flauta input[type="email"],
+.tema-flauta input[type="password"], .tema-flauta input[type="tel"], .tema-flauta input[type="date"], .tema-flauta input[type="time"],
+.tema-flauta select, .tema-flauta textarea { color: #12303f; background: #ffffff; border: 1px solid #a9c8d8; border-radius: 6px; color-scheme: light; }
+.tema-flauta input:focus, .tema-flauta select:focus { border-color: #2b7fa6; }
+.tema-flauta :focus-visible { outline: 3px solid #2b7fa6; outline-offset: 2px; }
+
+.tema-flauta button {
+  font: inherit; font-weight: 700; color: #12303f; padding: .45rem 1.15rem .5rem; margin: .15rem .2rem;
+  background: linear-gradient(#fdfefe, #c9d4dc 55%, #9aa8b3); border: 1px solid #6b7c88; border-bottom: 5px solid #7f909c; border-radius: 999px;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.tema-flauta button:hover { filter: brightness(1.1); }
+.tema-flauta button:active { transform: translateY(4px); border-bottom-width: 1px; }
+
+@media (max-width: 720px) {
+  .tema-flauta { --alto: 70px; width: calc(100% - 1.5rem); }
+  .tema-flauta::after { transform: scale(.78); transform-origin: right top; }
+  .tema-flauta h1 { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-flauta button:active { transform: none; } }
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-flauta { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%232b7fa6' stroke-opacity='0.16' stroke-width='1'/%3E%3Cg fill='%232b7fa6' fill-opacity='0.35'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%232b7fa6' stroke-opacity='0.35' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-flauta ::selection { background: #2b7fa6; color: #ffffff; }
+:root:has(body.tema-flauta) { scrollbar-color: #2b7fa6 rgba(0, 0, 0, .3); }
+.tema-flauta h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-flauta h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #2b7fa6, transparent); opacity: .55; }
+.tema-flauta tr:hover td { filter: brightness(1.07); }
+.tema-flauta tr:hover td:first-child { box-shadow: inset 4px 0 0 #2b7fa6; }
+.tema-flauta button:hover:not(:active) { transform: translateY(-1px); }
+.tema-flauta input:focus, .tema-flauta select:focus, .tema-flauta textarea:focus { box-shadow: 0 0 0 3px rgba(43,127,166,.3); }
+.tema-flauta li a:hover, .tema-flauta div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-flauta div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-flauta h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #2b7fa6; opacity: .85; }
+.tema-flauta h1 { padding-bottom: 1rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='10' viewBox='0 0 60 10'%3E%3Cpath d='M0 5Q15 -2 30 5T60 5' stroke='%232b7fa6' stroke-width='2' fill='none'/%3E%3C/svg%3E") repeat-x left bottom / 60px 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-flauta h1, .tema-flauta h2, .tema-flauta table, .tema-flauta div[style*="border"], .tema-flauta li a { animation: aparece .55s ease both; }
+  .tema-flauta h1::after { animation: flota 3.2s ease-in-out infinite; }
+
+}

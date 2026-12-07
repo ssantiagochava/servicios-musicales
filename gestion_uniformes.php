@@ -45,8 +45,11 @@ $volver = ($_SESSION['rol_nombre'] === 'Administrador') ? 'panel_admin.php' : 'p
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pedidos de uniformes - Servicios Musicales</title>
+    <link rel="stylesheet" href="/servicios-musicales/estilos.css">
+    <link rel="stylesheet" href="/servicios-musicales/tema-bajo.css">
+    <link rel="stylesheet" href="/servicios-musicales/marca.css">
 </head>
-<body>
+<body class="tema-bajo">
     <h1>Pedidos de uniformes</h1>
     <p><a href="/servicios-musicales/<?php echo $volver; ?>">&larr; Volver al panel</a></p>
     <?php mostrarFlash(); ?>

@@ -20,8 +20,11 @@ $vencido = $a['estado'] === 'Entregado' && $a['fecha_fin'] < date('Y-m-d');
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alquiler #<?php echo $id; ?> - Servicios Musicales</title>
+    <link rel="stylesheet" href="/servicios-musicales/estilos.css">
+    <link rel="stylesheet" href="/servicios-musicales/tema-ukelele.css">
+    <link rel="stylesheet" href="/servicios-musicales/marca.css">
 </head>
-<body>
+<body class="tema-ukelele">
     <h1>Alquiler #<?php echo $id; ?></h1>
     <p><a href="/servicios-musicales/panel_cliente.php">&larr; Volver al panel</a></p>
     <?php mostrarFlash(); ?>

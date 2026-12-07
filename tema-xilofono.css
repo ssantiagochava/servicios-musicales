@@ -1,0 +1,110 @@
+/* ==========================================================
+   tema-xilofono.css  -  Tema "Xilófono" (panel del cliente): teclas de colores y bienvenida alegre
+   Uso:  <body class="tema-xilofono">
+   Sin internet la tipografía cae a una letra del sistema sin romperse.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap");
+
+.tema-xilofono {
+  --tinta: #2b2a4c; --fondo: #fffaf0; --linea: #eadfc8;
+  --acento: #ff6b4a; --acento-fuerte: #e0472a; --tinta-sobre-acento: #ffffff;
+  --error-fondo: #fdecea; --error-texto: #7a1712;
+  --fuente-titulos: "Fredoka", "Trebuchet MS", "Segoe UI", sans-serif;
+  --alto: 96px;
+  position: relative;
+  margin: 2rem auto 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto) + 2.2rem);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #ffb703, 0 0 0 6px #2b2a4c, 0 26px 55px rgba(10,10,40,.55);
+}
+/* Fondo del escenario (si el navegador no soporta :has, se ve la página sola) */
+:root:has(body.tema-xilofono) { min-height: 100%; background: radial-gradient(circle, rgba(255,255,255,.10) 2px, transparent 3px) 0 0 / 34px 34px, radial-gradient(circle, rgba(255,183,3,.14) 2px, transparent 3px) 17px 17px / 34px 34px, linear-gradient(180deg, #1c1b3a, #2b2a4c); }
+
+.tema-xilofono::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--alto);
+  border-radius: 10px 10px 0 0; border-bottom: 4px solid #ffb703;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 92'%3E%3Cpath d='M40 31H600M40 62H600' stroke='%238a5a34' stroke-width='5' stroke-linecap='round'/%3E%3Crect x='54' y='10.0' width='52' height='72.0' rx='9' fill='%23ef476f'/%3E%3Crect x='59' y='14.0' width='7' height='64.0' rx='3.5' fill='%23fff' fill-opacity='.3'/%3E%3Ccircle cx='80' cy='18.0' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Ccircle cx='80' cy='74.0' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Crect x='114' y='12.2' width='52' height='67.5' rx='9' fill='%23ff7b3a'/%3E%3Crect x='119' y='16.2' width='7' height='59.5' rx='3.5' fill='%23fff' fill-opacity='.3'/%3E%3Ccircle cx='140' cy='20.2' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Ccircle cx='140' cy='71.8' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Crect x='174' y='14.5' width='52' height='63.0' rx='9' fill='%23ffb703'/%3E%3Crect x='179' y='18.5' width='7' height='55.0' rx='3.5' fill='%23fff' fill-opacity='.3'/%3E%3Ccircle cx='200' cy='22.5' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Ccircle cx='200' cy='69.5' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Crect x='234' y='16.8' width='52' height='58.5' rx='9' fill='%238ac926'/%3E%3Crect x='239' y='20.8' width='7' height='50.5' rx='3.5' fill='%23fff' fill-opacity='.3'/%3E%3Ccircle cx='260' cy='24.8' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Ccircle cx='260' cy='67.2' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Crect x='294' y='19.0' width='52' height='54.0' rx='9' fill='%2306d6a0'/%3E%3Crect x='299' y='23.0' width='7' height='46.0' rx='3.5' fill='%23fff' fill-opacity='.3'/%3E%3Ccircle cx='320' cy='27.0' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Ccircle cx='320' cy='65.0' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Crect x='354' y='21.2' width='52' height='49.5' rx='9' fill='%231a9fd6'/%3E%3Crect x='359' y='25.2' width='7' height='41.5' rx='3.5' fill='%23fff' fill-opacity='.3'/%3E%3Ccircle cx='380' cy='29.2' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Ccircle cx='380' cy='62.8' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Crect x='414' y='23.5' width='52' height='45.0' rx='9' fill='%235b6cf0'/%3E%3Crect x='419' y='27.5' width='7' height='37.0' rx='3.5' fill='%23fff' fill-opacity='.3'/%3E%3Ccircle cx='440' cy='31.5' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Ccircle cx='440' cy='60.5' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Crect x='474' y='25.8' width='52' height='40.5' rx='9' fill='%239b5de5'/%3E%3Crect x='479' y='29.8' width='7' height='32.5' rx='3.5' fill='%23fff' fill-opacity='.3'/%3E%3Ccircle cx='500' cy='33.8' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Ccircle cx='500' cy='58.2' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Crect x='534' y='28.0' width='52' height='36.0' rx='9' fill='%23f15bb5'/%3E%3Crect x='539' y='32.0' width='7' height='28.0' rx='3.5' fill='%23fff' fill-opacity='.3'/%3E%3Ccircle cx='560' cy='36.0' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3Ccircle cx='560' cy='56.0' r='2.6' fill='%23fff' fill-opacity='.65'/%3E%3C/svg%3E") 50% 50% / auto 100% no-repeat, radial-gradient(circle, rgba(255,255,255,.12) 1.5px, transparent 2.5px) 0 0 / 26px 26px, linear-gradient(#2e2c66, #1c1b3a);
+}
+.tema-xilofono::after {
+  content: "Musical Chorus"; white-space: pre; position: absolute;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--fuente-titulos); top: 24px; right: 1.6rem; height: 44px; padding: 0 1.4rem; font-size: 1.2rem; font-weight: 600; white-space: nowrap; color: #fff; border-radius: 999px; border: 2px solid #fff3d6; background: linear-gradient(#ff8a6a, #ff6b4a 55%, #e0472a); box-shadow: 0 4px 10px rgba(0,0,0,.45);
+}
+
+.tema-xilofono h1 { display: flex; align-items: center; gap: .8rem; font-size: 2.4rem; font-weight: 600; letter-spacing: .02em; margin-bottom: 1.4rem; }
+.tema-xilofono h1::before { content: ""; flex: none; width: 40px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 13H37M3 28H37' stroke='%238a5a34' stroke-width='2'/%3E%3Crect x='4' y='6' width='5.5' height='28' rx='2.5' fill='%23ef476f'/%3E%3Crect x='11.5' y='8' width='5.5' height='24' rx='2.5' fill='%23ffb703'/%3E%3Crect x='19' y='10' width='5.5' height='20' rx='2.5' fill='%2306d6a0'/%3E%3Crect x='26.5' y='12' width='5.5' height='16' rx='2.5' fill='%231a9fd6'/%3E%3Crect x='34' y='14' width='4' height='12' rx='2' fill='%239b5de5'/%3E%3C/svg%3E") no-repeat center / contain; }
+.tema-xilofono h2 { color: #2b2a4c; font-weight: 600; margin-top: 2.4rem; }
+.tema-xilofono a { text-decoration-color: #e0472a; }
+.tema-xilofono label { margin-right: .5rem; }
+
+.tema-xilofono table { border: 0; border-collapse: separate; border-spacing: 0; }
+.tema-xilofono th { background: linear-gradient(#3b3a6b, #32305f 55%, #2b2a4c); color: #fff3d6; font-weight: 700; border-bottom: 3px solid #ff6b4a; }
+.tema-xilofono th:first-child { border-radius: 6px 0 0 0; } .tema-xilofono th:last-child { border-radius: 0 6px 0 0; }
+.tema-xilofono td { background: #ffffff; border-bottom: 1px solid var(--linea); }
+.tema-xilofono tr:nth-child(even) td { background: #fff6e6; }
+.tema-xilofono tr[style*="fdd"] td { background: var(--error-fondo) !important; }
+.tema-xilofono tr[style*="777"] { opacity: .6; }
+.tema-xilofono strong[style*="red"] { display: inline-block; padding: .05rem .5rem; margin-left: .3rem; color: #fff !important; background: #c4162a; border-radius: 4px; font-size: .85rem; }
+.tema-xilofono p[style*="red"] { padding: .6rem 1rem; background: var(--error-fondo); border-left: 4px solid #c4162a; border-radius: 4px; color: var(--error-texto) !important; }
+
+.tema-xilofono input[type="text"], .tema-xilofono input[type="url"], .tema-xilofono input[type="number"], .tema-xilofono input[type="email"],
+.tema-xilofono input[type="password"], .tema-xilofono input[type="tel"], .tema-xilofono input[type="date"], .tema-xilofono input[type="time"],
+.tema-xilofono select, .tema-xilofono textarea { color: #2b2a4c; background: #ffffff; border: 1px solid #cdbd9a; border-radius: 6px; color-scheme: light; }
+.tema-xilofono input:focus, .tema-xilofono select:focus { border-color: #ff6b4a; }
+.tema-xilofono :focus-visible { outline: 3px solid #ff6b4a; outline-offset: 2px; }
+
+.tema-xilofono button {
+  font: inherit; font-weight: 700; color: #fff; padding: .45rem 1.15rem .5rem; margin: .15rem .2rem;
+  background: linear-gradient(#ff8a6a, #ff6b4a 55%, #e0472a); border: 1px solid #9c2a12; border-bottom: 5px solid #9c2a12; border-radius: 999px;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.tema-xilofono button:hover { filter: brightness(1.1); }
+.tema-xilofono button:active { transform: translateY(4px); border-bottom-width: 1px; }
+
+.tema-xilofono h2 + ul { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); grid-auto-rows: 1fr; gap: .9rem; }
+.tema-xilofono li { display: flex; }
+.tema-xilofono li a { position: relative; display: flex; align-items: center; width: 100%; min-height: 88px; padding: .9rem 1rem .9rem 4.4rem; font-weight: 600; font-size: 1.1rem; color: #2b2a4c; text-decoration: none; border-radius: 14px; border-left: 8px solid #ff6b4a; background: #fff1e0; box-shadow: 0 4px 12px rgba(43,42,76,.14); transition: transform .2s, box-shadow .2s; }
+.tema-xilofono li a::before { content: ""; position: absolute; left: .9rem; top: 50%; width: 42px; height: 42px; margin-top: -21px; background-repeat: no-repeat; background-position: center; background-size: contain; transition: transform .25s; }
+.tema-xilofono li a:hover { box-shadow: 0 10px 20px rgba(43,42,76,.22); }
+.tema-xilofono li a:hover::before { transform: rotate(-10deg) scale(1.15); }
+.tema-xilofono h2 + p { padding: 1rem 1.2rem 1rem 3.2rem; position: relative; border: 2px dashed #d9c49b; border-radius: 12px; background: #fff6e6; }
+.tema-xilofono h2 + p::before { content: "\266B"; position: absolute; left: 1rem; top: .75rem; font-family: "Segoe UI Symbol", serif; font-size: 1.5rem; color: #ff6b4a; }
+.tema-xilofono li a[href*="cotizacion_nueva"] { border-left-color: #e2b43c; background: #fbf3d6; }
+.tema-xilofono li a[href*="cotizacion_nueva"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M25 5c-6-2-9 1-9 6v17c0 4-3 6-7 6' stroke='%23e2b43c' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M2 31h13l4 8H0z' fill='%23e2b43c'/%3E%3Ccircle cx='16' cy='13' r='2' fill='%2310261f'/%3E%3Ccircle cx='16' cy='21' r='2' fill='%2310261f'/%3E%3Ccircle cx='16' cy='28' r='1.6' fill='%2310261f'/%3E%3C/svg%3E"); }
+.tema-xilofono li a[href*="catalogo"] { border-left-color: #c4162a; background: #fbe7e9; }
+.tema-xilofono li a[href*="catalogo"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(40 20 20)'%3E%3Crect x='18.3' y='1' width='3.4' height='17' fill='%23cfd3da'/%3E%3Crect x='17' y='0' width='6' height='5' rx='1' fill='%23f0a53a'/%3E%3Cellipse cx='20' cy='20' rx='6.5' ry='5.5' fill='%23c4162a'/%3E%3Cellipse cx='20' cy='29' rx='9' ry='8' fill='%23c4162a'/%3E%3Crect x='16' y='23' width='8' height='2' fill='%23121014'/%3E%3Crect x='16' y='27' width='8' height='2' fill='%23121014'/%3E%3C/g%3E%3C/svg%3E"); }
+.tema-xilofono li a[href*="asesoria_nueva"] { border-left-color: #b8631f; background: #f9eadb; }
+.tema-xilofono li a[href*="asesoria_nueva"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(40 20 20)'%3E%3Crect x='18.6' y='4' width='2.8' height='16' fill='%231a120d'/%3E%3Ccircle cx='20' cy='3.2' r='2.8' fill='%23b8631f'/%3E%3Cellipse cx='20' cy='22' rx='5.8' ry='4.6' fill='%23b8631f'/%3E%3Cellipse cx='20' cy='29.5' rx='8.2' ry='7.2' fill='%23b8631f'/%3E%3Crect x='15' y='25' width='10' height='2.6' fill='%23fbf3e4'/%3E%3Cpath d='M17.5 28v6M22.5 28v6' stroke='%231a120d' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E"); }
+
+@media (max-width: 720px) {
+  .tema-xilofono { --alto: 72px; width: calc(100% - 1.5rem); }
+  .tema-xilofono::after { transform: scale(.78); transform-origin: right top; }
+  .tema-xilofono h1 { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-xilofono button:active { transform: none; } }
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-xilofono { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%232b2a4c' stroke-opacity='0.16' stroke-width='1'/%3E%3Cg fill='%232b2a4c' fill-opacity='0.35'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%232b2a4c' stroke-opacity='0.35' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-xilofono ::selection { background: #ff6b4a; color: #ffffff; }
+:root:has(body.tema-xilofono) { scrollbar-color: #ff6b4a rgba(0, 0, 0, .3); }
+.tema-xilofono h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-xilofono h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #ff6b4a, transparent); opacity: .55; }
+.tema-xilofono tr:hover td { filter: brightness(1.07); }
+.tema-xilofono tr:hover td:first-child { box-shadow: inset 4px 0 0 #ff6b4a; }
+.tema-xilofono button:hover:not(:active) { transform: translateY(-1px); }
+.tema-xilofono input:focus, .tema-xilofono select:focus, .tema-xilofono textarea:focus { box-shadow: 0 0 0 3px rgba(255,107,74,.3); }
+.tema-xilofono li a:hover, .tema-xilofono div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-xilofono div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-xilofono h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #ff6b4a; opacity: .85; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-xilofono h1, .tema-xilofono h2, .tema-xilofono table, .tema-xilofono div[style*="border"], .tema-xilofono li a { animation: aparece .55s ease both; }
+  .tema-xilofono h1::after { animation: flota 3.2s ease-in-out infinite; }
+.tema-xilofono::before { animation: brillo 5s ease-in-out infinite; }
+}

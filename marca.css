@@ -1,0 +1,75 @@
+/* ==========================================================
+   marca.css  -  Logo Armonía en todas las páginas
+   Cargar DESPUÉS del tema de cada página.
+   Cada página conserva la personalidad de su instrumento. El emblema de
+   Armonía (pintado con los colores del tema) va UNA vez en la entrada
+   (login y registro) y en el título de cada panel de inicio. Las demás
+   páginas llevan el instrumento que da pista de su contenido.
+   Imágenes: /servicios-musicales/img/marca-<tema>.png
+             /servicios-musicales/img/logo-armonia.png (logo completo, morado original)
+   ========================================================== */
+
+body.tema-telon h1::before,
+body.tema-xilofono h1::before,
+body.tema-banjo h1::before,
+body.tema-orquesta h1::before {
+  content: "" !important;
+  display: block !important;
+  position: static !important;
+  flex: none !important;
+  width: 92px !important;
+  height: 48px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+  filter: none !important;
+  animation: none !important;
+  font-size: 0 !important;
+  background: var(--marca) center / contain no-repeat !important;
+}
+
+@media (max-width: 720px) {
+  body.tema-telon h1::before, body.tema-xilofono h1::before, body.tema-banjo h1::before, body.tema-orquesta h1::before { width: 68px !important; height: 36px !important; }
+}
+
+/* Un emblema por tema, con los colores de ese instrumento */
+body.tema-acordeon  { --marca: url("/servicios-musicales/img/marca-acordeon.png"); }
+body.tema-arpa      { --marca: url("/servicios-musicales/img/marca-arpa.png"); }
+body.tema-bajo      { --marca: url("/servicios-musicales/img/marca-bajo.png"); }
+body.tema-banjo     { --marca: url("/servicios-musicales/img/marca-banjo.png"); }
+body.tema-bateria   { --marca: url("/servicios-musicales/img/marca-bateria.png"); }
+body.tema-clarinete { --marca: url("/servicios-musicales/img/marca-clarinete.png"); }
+body.tema-flauta    { --marca: url("/servicios-musicales/img/marca-flauta.png"); }
+body.tema-guitarra  { --marca: url("/servicios-musicales/img/marca-guitarra.png"); }
+body.tema-orquesta  { --marca: url("/servicios-musicales/img/marca-orquesta.png"); }
+body.tema-piano     { --marca: url("/servicios-musicales/img/marca-piano.png"); }
+body.tema-saxo      { --marca: url("/servicios-musicales/img/marca-saxo.png"); }
+body.tema-telon     { --marca: url("/servicios-musicales/img/marca-telon.png"); }
+body.tema-trompeta  { --marca: url("/servicios-musicales/img/marca-trompeta.png"); }
+body.tema-ukelele   { --marca: url("/servicios-musicales/img/marca-ukelele.png"); }
+body.tema-violin    { --marca: url("/servicios-musicales/img/marca-violin.png"); }
+body.tema-xilofono  { --marca: url("/servicios-musicales/img/marca-xilofono.png"); }
+
+/* Las tarjetas de acciones de los paneles (cliente, empleado y administrador)
+   conservan el instrumento propio de cada una; el logo de Armonía va una sola
+   vez, junto al título de la página. */
+
+/* Panel del cliente: cada tarjeta lleva el MISMO instrumento que verá en
+   el título de la página a la que lleva (acordeón, ukelele, clarinete) */
+body.tema-xilofono li a[href*="cotizacion_nueva"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='8' width='9' height='24' rx='2' fill='%231b1b1f'/%3E%3Crect x='29' y='8' width='9' height='24' rx='2' fill='%231b1b1f'/%3E%3Cpath d='M11 10v20M15 11v18M19 12v16M23 12v16M27 11v18' stroke='%23c01f38' stroke-width='3'/%3E%3Ccircle cx='6.5' cy='15' r='1.7' fill='%23fff'/%3E%3Ccircle cx='6.5' cy='25' r='1.7' fill='%23fff'/%3E%3Ccircle cx='33.5' cy='15' r='1.7' fill='%23fff'/%3E%3Ccircle cx='33.5' cy='25' r='1.7' fill='%23fff'/%3E%3C/svg%3E") !important; }
+body.tema-xilofono li a[href*="catalogo"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(40 20 20)'%3E%3Crect x='18.4' y='3' width='3.2' height='15' fill='%238a5a2b'/%3E%3Crect x='17' y='1' width='6' height='5' rx='2' fill='%2319a7a1'/%3E%3Cellipse cx='20' cy='22' rx='6' ry='5' fill='%23d9923f'/%3E%3Cellipse cx='20' cy='29.5' rx='8.5' ry='7.5' fill='%23d9923f'/%3E%3Ccircle cx='20' cy='27.5' r='3' fill='%233a2210'/%3E%3C/g%3E%3C/svg%3E") !important; }
+body.tema-xilofono li a[href*="asesoria_nueva"]::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(-40 20 20)'%3E%3Crect x='3' y='17' width='30' height='6' rx='3' fill='%237b7f8a'/%3E%3Cpath d='M33 15l5-4v18l-5-4z' fill='%237b7f8a'/%3E%3Ccircle cx='9' cy='20' r='1.8' fill='%23e7eaee'/%3E%3Ccircle cx='15' cy='20' r='1.8' fill='%23e7eaee'/%3E%3Ccircle cx='21' cy='20' r='1.8' fill='%23e7eaee'/%3E%3Ccircle cx='27' cy='20' r='1.8' fill='%23e7eaee'/%3E%3Cpath d='M12 16v8M24 16v8' stroke='%23e7eaee' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E") !important; }
+
+/* Piano y guitarra: el título lleva el mismo instrumento que la tarjeta del panel */
+body.tema-piano h1::before, body.tema-guitarra h1::before {
+  content: "" !important; display: block !important; position: static !important; flex: none !important;
+  width: 46px !important; height: 46px !important; margin: 0 !important; padding: 0 !important;
+  border: 0 !important; box-shadow: none !important; transform: none !important; filter: none !important;
+  font-size: 0 !important; background-repeat: no-repeat !important; background-position: center !important;
+  background-size: contain !important; background-color: transparent !important;
+}
+body.tema-piano h1::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M3 7h25c7 0 10 4 10 10s-4 11-11 11H3z' fill='%231e1c21'/%3E%3Crect x='3' y='7' width='8' height='21' fill='%23fbfaf6'/%3E%3Cpath d='M3 12h8M3 17h8M3 22h8' stroke='%231e1c21' stroke-width='1'/%3E%3Cpath d='M20 12c6 0 10 2 10 6' stroke='%23b08d4a' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") !important; }
+body.tema-guitarra h1::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(40 20 20)'%3E%3Crect x='18.3' y='1' width='3.4' height='17' fill='%23cfd3da'/%3E%3Crect x='17' y='0' width='6' height='5' rx='1' fill='%23f0a53a'/%3E%3Cellipse cx='20' cy='20' rx='6.5' ry='5.5' fill='%23c4162a'/%3E%3Cellipse cx='20' cy='29' rx='9' ry='8' fill='%23c4162a'/%3E%3Crect x='16' y='23' width='8' height='2' fill='%23121014'/%3E%3Crect x='16' y='27' width='8' height='2' fill='%23121014'/%3E%3C/g%3E%3C/svg%3E") !important; }

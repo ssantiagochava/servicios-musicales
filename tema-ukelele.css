@@ -1,0 +1,106 @@
+/* ==========================================================
+   tema-ukelele.css  -  Tema "Ukelele" (catálogo y alquiler): madera koa, boca con rosetón y mar turquesa
+   Uso:  <body class="tema-ukelele">
+   Sin internet la tipografía cae a una letra del sistema sin romperse.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap");
+
+.tema-ukelele {
+  --tinta: #3a2210; --fondo: #fff8ec; --linea: #ecdcbf;
+  --acento: #19a7a1; --acento-fuerte: #0f7f7a; --tinta-sobre-acento: #fff;
+  --error-fondo: #fdecea; --error-texto: #7a1712;
+  --fuente-titulos: "Fredoka", "Trebuchet MS", "Segoe UI", sans-serif;
+  --alto: 92px;
+  position: relative;
+  margin: 2rem auto 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto) + 2.2rem);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #ffcb47, 0 0 0 6px #0e3a45, 0 28px 60px rgba(0,30,40,.55);
+}
+/* Fondo del escenario (si el navegador no soporta :has, se ve la página sola) */
+:root:has(body.tema-ukelele) { min-height: 100%; background: radial-gradient(circle at 85% 8%, #ffcb47 0 60px, rgba(255,203,71,.25) 62px 140px, transparent 142px), linear-gradient(180deg, #1b7f86, #0e3a45); }
+
+.tema-ukelele::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--alto);
+  border-radius: 10px 10px 0 0; border-bottom: 3px solid #ffcb47;
+  background: linear-gradient(180deg, transparent 0 27px, #f6eccd 27px 28px, transparent 28px 39px, #f6eccd 39px 40.5px, transparent 40.5px 51px, #efe3bf 51px 53px, transparent 53px 64px, #efe3bf 64px 66.5px, transparent 66.5px), linear-gradient(90deg, transparent calc(80% - 8px), #2a180a calc(80% - 8px) calc(80% + 8px), transparent calc(80% + 8px)) 0 20px / 100% 52px no-repeat, radial-gradient(circle at 50% 46px, #1a0f08 0 24px, #f0cf8a 25px 27px, #5a3412 28px 30px, #f0cf8a 31px 33px, #5a3412 34px 36px, transparent 37px), repeating-linear-gradient(100deg, rgba(0,0,0,.08) 0 3px, transparent 3px 13px), linear-gradient(#d9923f, #a4682a);
+}
+.tema-ukelele::after {
+  content: "Musical Chorus"; white-space: pre; position: absolute;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--fuente-titulos); top: 24px; right: 1.6rem; height: 44px; padding: 0 1.4rem; font-size: 1.2rem; font-weight: 600; white-space: nowrap; color: #3a2210; border-radius: 999px; border: 2px solid #fff8ec; background: linear-gradient(#ffe07a, #ffcb47 55%, #e0a512); box-shadow: 0 4px 10px rgba(0,0,0,.4);
+}
+
+.tema-ukelele h1 { display: flex; align-items: center; gap: .8rem; font-size: 2.4rem; font-weight: 600; letter-spacing: .02em; margin-bottom: 1.4rem; }
+.tema-ukelele h1::before { content: ""; flex: none; width: 40px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(40 20 20)'%3E%3Crect x='18.4' y='3' width='3.2' height='15' fill='%238a5a2b'/%3E%3Crect x='17' y='1' width='6' height='5' rx='2' fill='%2319a7a1'/%3E%3Cellipse cx='20' cy='22' rx='6' ry='5' fill='%23d9923f'/%3E%3Cellipse cx='20' cy='29.5' rx='8.5' ry='7.5' fill='%23d9923f'/%3E%3Ccircle cx='20' cy='27.5' r='3' fill='%233a2210'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain; }
+.tema-ukelele h2 { color: #0f7f7a; font-weight: 600; margin-top: 2.4rem; }
+.tema-ukelele a { text-decoration-color: #0f7f7a; }
+.tema-ukelele label { margin-right: .5rem; }
+
+.tema-ukelele table { border: 0; border-collapse: separate; border-spacing: 0; }
+.tema-ukelele th { background: linear-gradient(#1fb8b1, #19a7a1 55%, #0f7f7a); color: #fff; font-weight: 700; border-bottom: 3px solid #ffcb47; }
+.tema-ukelele th:first-child { border-radius: 6px 0 0 0; } .tema-ukelele th:last-child { border-radius: 0 6px 0 0; }
+.tema-ukelele td { background: #fffdf6; border-bottom: 1px solid var(--linea); }
+.tema-ukelele tr:nth-child(even) td { background: #fff3dc; }
+.tema-ukelele tr[style*="fdd"] td { background: var(--error-fondo) !important; }
+.tema-ukelele tr[style*="777"] { opacity: .6; }
+.tema-ukelele strong[style*="red"] { display: inline-block; padding: .05rem .5rem; margin-left: .3rem; color: #fff !important; background: #c4162a; border-radius: 4px; font-size: .85rem; }
+.tema-ukelele p[style*="red"] { padding: .6rem 1rem; background: var(--error-fondo); border-left: 4px solid #c4162a; border-radius: 4px; color: var(--error-texto) !important; }
+
+.tema-ukelele input[type="text"], .tema-ukelele input[type="url"], .tema-ukelele input[type="number"], .tema-ukelele input[type="email"],
+.tema-ukelele input[type="password"], .tema-ukelele input[type="tel"], .tema-ukelele input[type="date"], .tema-ukelele input[type="time"],
+.tema-ukelele select, .tema-ukelele textarea { color: #3a2210; background: #fff; border: 1px solid #d9c49b; border-radius: 6px; color-scheme: light; }
+.tema-ukelele input:focus, .tema-ukelele select:focus { border-color: #19a7a1; }
+.tema-ukelele :focus-visible { outline: 3px solid #19a7a1; outline-offset: 2px; }
+
+.tema-ukelele button {
+  font: inherit; font-weight: 700; color: #3a2210; padding: .45rem 1.15rem .5rem; margin: .15rem .2rem;
+  background: linear-gradient(#ffe07a, #ffcb47 55%, #d99a12); border: 1px solid #8a5f08; border-bottom: 5px solid #8a5f08; border-radius: 999px;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.tema-ukelele button:hover { filter: brightness(1.1); }
+.tema-ukelele button:active { transform: translateY(4px); border-bottom-width: 1px; }
+
+.tema-ukelele fieldset { border: 2px solid #19a7a1; border-radius: 12px; padding: .8rem 1.2rem 1rem; background: rgba(25,167,161,.12); }
+.tema-ukelele legend { font-weight: 700; padding: 0 .6rem; color: #19a7a1; }
+.tema-ukelele fieldset label { padding: .35rem .6rem; border-radius: 8px; transition: background .15s; }
+.tema-ukelele fieldset label:hover { background: rgba(25,167,161,.12); }
+.tema-ukelele input[type="radio"], .tema-ukelele input[type="checkbox"] { accent-color: #19a7a1; width: 1.1rem; height: 1.1rem; vertical-align: -.15rem; }
+.tema-ukelele div[style*="border"] { background: #fffdf6; border: 1px solid #e6d3ad !important; border-left: 7px solid #19a7a1 !important; border-radius: 6px 12px 12px 6px; padding: 1rem 1.3rem 1.1rem !important; box-shadow: 0 5px 14px rgba(0,0,0,.18); line-height: 1.7; }
+.tema-ukelele div[style*="border"] img { border-radius: 10px; border: 3px solid #19a7a1; box-shadow: 0 4px 10px rgba(0,0,0,.3); }
+.tema-ukelele div[style*="border"] h3 { margin: .2rem 0 .5rem; font-family: var(--fuente-titulos); font-size: 1.35rem; color: #0f7f7a; }
+.tema-ukelele div[style*="border"] > a { display: inline-block; margin-top: .4rem; padding: .45rem 1.2rem .5rem; font-weight: 700; text-decoration: none; color: #3a2210; background: linear-gradient(#ffe07a, #ffcb47 55%, #d99a12); border: 1px solid #8a5f08; border-bottom: 5px solid #8a5f08; border-radius: 999px; }
+.tema-ukelele div[style*="border"] > a:hover { filter: brightness(1.1); }
+
+@media (max-width: 720px) {
+  .tema-ukelele { --alto: 70px; width: calc(100% - 1.5rem); }
+  .tema-ukelele::after { transform: scale(.78); transform-origin: right top; }
+  .tema-ukelele h1 { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-ukelele button:active { transform: none; } }
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-ukelele { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%2319a7a1' stroke-opacity='0.16' stroke-width='1'/%3E%3Cg fill='%2319a7a1' fill-opacity='0.35'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%2319a7a1' stroke-opacity='0.35' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-ukelele ::selection { background: #19a7a1; color: #fff; }
+:root:has(body.tema-ukelele) { scrollbar-color: #19a7a1 rgba(0, 0, 0, .3); }
+.tema-ukelele h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-ukelele h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #19a7a1, transparent); opacity: .55; }
+.tema-ukelele tr:hover td { filter: brightness(1.07); }
+.tema-ukelele tr:hover td:first-child { box-shadow: inset 4px 0 0 #19a7a1; }
+.tema-ukelele button:hover:not(:active) { transform: translateY(-1px); }
+.tema-ukelele input:focus, .tema-ukelele select:focus, .tema-ukelele textarea:focus { box-shadow: 0 0 0 3px rgba(25,167,161,.3); }
+.tema-ukelele li a:hover, .tema-ukelele div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-ukelele div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-ukelele h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #19a7a1; opacity: .85; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-ukelele h1, .tema-ukelele h2, .tema-ukelele table, .tema-ukelele div[style*="border"], .tema-ukelele li a { animation: aparece .55s ease both; }
+  .tema-ukelele h1::after { animation: flota 3.2s ease-in-out infinite; }
+
+}

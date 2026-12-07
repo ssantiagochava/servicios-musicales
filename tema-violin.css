@@ -1,0 +1,205 @@
+/* ==========================================================
+   tema-violin.css  -  Tema "Violín" (asesorías)
+   Uso:  <body class="tema-violin">
+   Idea: arriba, la tapa de un violín (barniz de arce, filete, dos
+   efes y las cuerdas) con la placa del nombre como cordal; las
+   asesorías son tarjetas de partitura y los botones son clavijas.
+   Sin internet la tipografía cae a Georgia.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap");
+
+.tema-violin {
+  --barniz: #b8631f;
+  --barniz-oscuro: #6a3110;
+  --ebano: #1a120d;
+  --dorado: #e0b255;
+  --papel: #fbf3e4;
+  --tinta-v: #2b1a10;
+  --vino: #8a1c2b;
+
+  --tinta: var(--tinta-v);
+  --fondo: var(--papel);
+  --linea: #e3d2b3;
+  --acento: var(--barniz);
+  --acento-fuerte: var(--barniz-oscuro);
+  --tinta-sobre-acento: var(--papel);
+  --fuente-titulos: "Playfair Display", Georgia, "Times New Roman", serif;
+  --alto-tapa: 96px;
+
+  position: relative;
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto-tapa) + 2rem);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px var(--dorado), 0 0 0 6px var(--barniz-oscuro), 0 28px 60px rgba(0, 0, 0, .5);
+}
+
+/* Fondo vino con renglones de pentagrama muy tenues (si el navegador
+   no soporta :has, se ve la página clara normal, sin romperse) */
+:root:has(body.tema-violin) {
+  min-height: 100%;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 15px, rgba(255, 228, 180, .06) 15px 16px),
+    linear-gradient(180deg, #2c1410, #4a1d18);
+}
+
+/* ---------- Tapa del violín ---------- */
+.tema-violin::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: var(--alto-tapa);
+  border-radius: 10px 10px 0 0;
+  /* filete (la línea oscura que bordea la tapa) */
+  box-shadow: inset 0 0 0 8px #8f4a1a, inset 0 0 0 9px #2a1208;
+  background:
+    /* efe izquierda y derecha */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 40'%3E%3Cpath d='M8 4C3 10 12 15 7 21 3 27 11 32 6 37' stroke='%231a0d07' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='8.5' cy='3.5' r='2' fill='%231a0d07'/%3E%3Ccircle cx='5.5' cy='37.5' r='2' fill='%231a0d07'/%3E%3C/svg%3E") 24% 50% / 20px 56px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 40'%3E%3Cg transform='translate(14 0) scale(-1 1)'%3E%3Cpath d='M8 4C3 10 12 15 7 21 3 27 11 32 6 37' stroke='%231a0d07' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='8.5' cy='3.5' r='2' fill='%231a0d07'/%3E%3Ccircle cx='5.5' cy='37.5' r='2' fill='%231a0d07'/%3E%3C/g%3E%3C/svg%3E") 76% 50% / 20px 56px no-repeat,
+    /* cuatro cuerdas */
+    linear-gradient(180deg, transparent 0 24px, #f0e2b8 24px 25px, transparent 25px 39px, #f0e2b8 39px 40.5px,
+      transparent 40.5px 54px, #e6d6a6 54px 56px, transparent 56px 69px, #dccb98 69px 71.5px, transparent 71.5px),
+    /* veta de arce flameado */
+    repeating-linear-gradient(100deg, rgba(0, 0, 0, .07) 0 3px, transparent 3px 15px),
+    /* barniz */
+    linear-gradient(120deg, #cc7d31, var(--barniz) 45%, var(--barniz-oscuro));
+}
+
+/* Placa del nombre (el cordal) */
+.tema-violin::after {
+  content: "Musical Chorus";
+  position: absolute;
+  top: 31px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: .45rem 1.6rem;
+  font-family: var(--fuente-titulos);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.25rem;
+  letter-spacing: .05em;
+  white-space: nowrap;
+  color: var(--dorado);
+  background: linear-gradient(#2c1d14, var(--ebano));
+  border: 1px solid var(--dorado);
+  border-radius: 6px 6px 22px 22px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .55);
+}
+
+/* ---------- Títulos ---------- */
+.tema-violin h1 {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  font-size: 2.3rem;
+  font-weight: 700;
+  padding-bottom: .5rem;
+  border-bottom: 4px double var(--dorado);
+}
+.tema-violin h1::before {
+  content: "";
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg transform='rotate(40 20 20)'%3E%3Crect x='18.6' y='4' width='2.8' height='16' fill='%231a120d'/%3E%3Ccircle cx='20' cy='3.2' r='2.8' fill='%23b8631f'/%3E%3Cellipse cx='20' cy='22' rx='5.8' ry='4.6' fill='%23b8631f'/%3E%3Cellipse cx='20' cy='29.5' rx='8.2' ry='7.2' fill='%23b8631f'/%3E%3Crect x='15' y='25' width='10' height='2.6' fill='%23fbf3e4'/%3E%3Cpath d='M17.5 28v6M22.5 28v6' stroke='%231a120d' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain;
+}
+.tema-violin h2 { color: var(--barniz-oscuro); }
+.tema-violin a { text-decoration-color: var(--dorado); }
+
+/* ---------- Tarjetas de asesoría (los div con borde en línea) ---------- */
+.tema-violin div[style*="border"] {
+  position: relative;
+  background: #fffaf0;
+  border: 1px solid #dcc9a4 !important;
+  border-left: 7px solid var(--barniz) !important;
+  border-radius: 4px 8px 8px 4px;
+  padding: 1rem 1.3rem 1.1rem !important;
+  box-shadow: 0 4px 14px rgba(106, 49, 16, .12);
+  line-height: 1.75;
+}
+.tema-violin div[style*="border"]::after {
+  content: "\266A";
+  position: absolute;
+  top: .55rem;
+  right: 1rem;
+  font-family: "Segoe UI Symbol", serif;
+  font-size: 1.6rem;
+  color: var(--dorado);
+}
+.tema-violin div[style*="border"] p { margin: .3rem 0; }
+.tema-violin div[style*="border"] strong { color: var(--barniz-oscuro); }
+
+/* ---------- Campos ---------- */
+.tema-violin input[type="text"],
+.tema-violin input[type="url"],
+.tema-violin input[type="date"],
+.tema-violin input[type="number"],
+.tema-violin select {
+  color: var(--tinta-v);
+  background: #fff;
+  border: 1px solid #cdb68c;
+  border-radius: 6px;
+}
+.tema-violin input[type="url"] { width: min(100%, 26rem); }
+.tema-violin input:focus, .tema-violin select:focus { border-color: var(--barniz); }
+.tema-violin :focus-visible { outline: 3px solid var(--dorado); outline-offset: 2px; }
+
+/* ---------- Botones = clavijas ---------- */
+.tema-violin button {
+  font: inherit;
+  font-weight: 600;
+  color: var(--papel);
+  padding: .4rem 1.1rem .45rem;
+  margin: .15rem .2rem;
+  background: linear-gradient(#4a3022, var(--ebano));
+  border: 1px solid #0d0806;
+  border-bottom: 4px solid var(--dorado);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .15);
+}
+.tema-violin form:has(input[value="confirmar"]) button {
+  color: var(--tinta-v);
+  background: linear-gradient(#f1c768, #c98a22);
+  border-color: #8f5f10;
+  border-bottom-color: #6a3110;
+}
+.tema-violin form:has(input[value="cancelar"]) button {
+  background: linear-gradient(#b02c3f, var(--vino));
+  border-color: #4b0c16;
+}
+.tema-violin button:hover { filter: brightness(1.12); }
+.tema-violin button:active { transform: translateY(3px); border-bottom-width: 1px; }
+
+@media (max-width: 720px) {
+  .tema-violin { --alto-tapa: 78px; width: calc(100% - 1.5rem); }
+  .tema-violin::after { top: 22px; font-size: .95rem; padding: .35rem 1rem; }
+  .tema-violin h1 { font-size: 1.7rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-violin button:active { transform: none; } }
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-violin { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%23b8631f' stroke-opacity='0.16' stroke-width='1'/%3E%3Cg fill='%23b8631f' fill-opacity='0.35'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%23b8631f' stroke-opacity='0.35' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-violin ::selection { background: #b8631f; color: #fbf3e4; }
+:root:has(body.tema-violin) { scrollbar-color: #b8631f rgba(0, 0, 0, .3); }
+.tema-violin h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-violin h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #b8631f, transparent); opacity: .55; }
+.tema-violin tr:hover td { filter: brightness(1.07); }
+.tema-violin tr:hover td:first-child { box-shadow: inset 4px 0 0 #b8631f; }
+.tema-violin button:hover:not(:active) { transform: translateY(-1px); }
+.tema-violin input:focus, .tema-violin select:focus, .tema-violin textarea:focus { box-shadow: 0 0 0 3px rgba(224,178,85,.4); }
+.tema-violin li a:hover, .tema-violin div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-violin div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-violin h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #b8631f; opacity: .85; }
+.tema-violin div[style*="border"] { background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgba(184,99,31,.08) 27px 28px); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-violin h1, .tema-violin h2, .tema-violin table, .tema-violin div[style*="border"], .tema-violin li a { animation: aparece .55s ease both; }
+  .tema-violin h1::after { animation: flota 3.2s ease-in-out infinite; }
+.tema-violin::before { animation: brillo 5s ease-in-out infinite; }
+}

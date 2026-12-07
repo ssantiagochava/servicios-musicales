@@ -1,0 +1,100 @@
+/* ==========================================================
+   tema-telon.css  -  Tema "Telón" (inicio de sesión): terciopelo rojo, luz de escenario y dorado
+   Uso:  <body class="tema-telon">
+   Sin internet la tipografía cae a una letra del sistema sin romperse.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&display=swap");
+
+.tema-telon {
+  --tinta: #3a1b14; --fondo: #fbf3e4; --linea: #e8d5ae;
+  --acento: #a3162b; --acento-fuerte: #e0b255; --tinta-sobre-acento: #fff;
+  --error-fondo: #fdecea; --error-texto: #7a1712;
+  --fuente-titulos: "Playfair Display", Georgia, serif;
+  --alto: 92px;
+  position: relative;
+  margin: 2rem auto 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto) + 2.2rem);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #e0b255, 0 0 0 6px #3a0a12, 0 28px 60px rgba(0,0,0,.6);
+}
+/* Fondo del escenario (si el navegador no soporta :has, se ve la página sola) */
+:root:has(body.tema-telon) { min-height: 100%; background: radial-gradient(ellipse at 50% 20%, rgba(255,226,150,.35), transparent 55%), repeating-linear-gradient(90deg, #4a0711 0, #a3162b 38px, #4a0711 76px); }
+
+.tema-telon::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--alto);
+  border-radius: 10px 10px 0 0; border-bottom: 3px solid #e0b255;
+  background: radial-gradient(circle at 20px 0, #e8c470 0 13px, transparent 14px) 0 0 / 40px 24px repeat-x, linear-gradient(#e8c470, #b88a2e) 0 0 / 100% 10px no-repeat, repeating-linear-gradient(90deg, #5a0a16 0, #b21a32 20px, #5a0a16 40px);
+}
+.tema-telon::after {
+  content: "Musical Chorus"; white-space: pre; position: absolute;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--fuente-titulos); top: 30px; left: 50%; transform: translateX(-50%); height: 40px; padding: 0 1.6rem; font-size: 1.3rem; font-style: italic; font-weight: 500; white-space: nowrap; color: #f4d37a; border-radius: 6px 6px 22px 22px; border: 1px solid #e0b255; background: linear-gradient(#3a0a12, #1f0509); box-shadow: 0 3px 8px rgba(0,0,0,.5);
+}
+
+.tema-telon h1 { display: flex; align-items: center; gap: .8rem; font-size: 2.4rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 1.4rem; }
+.tema-telon h1::before { content: ""; flex: none; width: 40px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='15' y='3' width='10' height='18' rx='5' fill='%23e0b255'/%3E%3Cpath d='M9 17a11 11 0 0 0 22 0M20 28v7M13 36h14' stroke='%23e0b255' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / contain; }
+.tema-telon h2 { color: #a3162b; font-weight: 700; margin-top: 2.4rem; }
+.tema-telon a { text-decoration-color: #e0b255; }
+.tema-telon label { margin-right: .5rem; }
+
+.tema-telon table { border: 0; border-collapse: separate; border-spacing: 0; }
+.tema-telon th { background: linear-gradient(#b21a32, #a3162b 55%, #7a0f1f); color: #fff3d6; font-weight: 700; border-bottom: 3px solid #e0b255; }
+.tema-telon th:first-child { border-radius: 6px 0 0 0; } .tema-telon th:last-child { border-radius: 0 6px 0 0; }
+.tema-telon td { background: #fffdf8; border-bottom: 1px solid var(--linea); }
+.tema-telon tr:nth-child(even) td { background: #fbf3e4; }
+.tema-telon tr[style*="fdd"] td { background: var(--error-fondo) !important; }
+.tema-telon tr[style*="777"] { opacity: .6; }
+.tema-telon strong[style*="red"] { display: inline-block; padding: .05rem .5rem; margin-left: .3rem; color: #fff !important; background: #c4162a; border-radius: 4px; font-size: .85rem; }
+.tema-telon p[style*="red"] { padding: .6rem 1rem; background: var(--error-fondo); border-left: 4px solid #c4162a; border-radius: 4px; color: var(--error-texto) !important; }
+
+.tema-telon input[type="text"], .tema-telon input[type="url"], .tema-telon input[type="number"], .tema-telon input[type="email"],
+.tema-telon input[type="password"], .tema-telon input[type="tel"], .tema-telon input[type="date"], .tema-telon input[type="time"],
+.tema-telon select, .tema-telon textarea { color: #3a1b14; background: #fff; border: 1px solid #cdb37d; border-radius: 6px; color-scheme: light; }
+.tema-telon input:focus, .tema-telon select:focus { border-color: #a3162b; }
+.tema-telon :focus-visible { outline: 3px solid #a3162b; outline-offset: 2px; }
+
+.tema-telon button {
+  font: inherit; font-weight: 700; color: #3a1b14; padding: .45rem 1.15rem .5rem; margin: .15rem .2rem;
+  background: linear-gradient(#f0d27a, #c8962a 55%, #8d6212); border: 1px solid #5a3d06; border-bottom: 5px solid #6b4a0c; border-radius: 999px;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.tema-telon button:hover { filter: brightness(1.1); }
+.tema-telon button:active { transform: translateY(4px); border-bottom-width: 1px; }
+
+.tema-telon { max-width: 31rem; }
+.tema-telon h1 { justify-content: center; }
+.tema-telon form input[type="email"], .tema-telon form input[type="password"] { width: 100%; }
+.tema-telon form button { width: 100%; font-size: 1.15rem; padding: .7rem 1rem .75rem; margin: .2rem 0 0; }
+
+@media (max-width: 720px) {
+  .tema-telon { --alto: 70px; width: calc(100% - 1.5rem); }
+  .tema-telon::after { transform: scale(.78); transform-origin: right top; }
+  .tema-telon h1 { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-telon button:active { transform: none; } }
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-telon { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%23a3162b' stroke-opacity='0.16' stroke-width='1'/%3E%3Cg fill='%23a3162b' fill-opacity='0.35'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%23a3162b' stroke-opacity='0.35' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-telon ::selection { background: #a3162b; color: #fff; }
+:root:has(body.tema-telon) { scrollbar-color: #a3162b rgba(0, 0, 0, .3); }
+.tema-telon h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-telon h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #a3162b, transparent); opacity: .55; }
+.tema-telon tr:hover td { filter: brightness(1.07); }
+.tema-telon tr:hover td:first-child { box-shadow: inset 4px 0 0 #a3162b; }
+.tema-telon button:hover:not(:active) { transform: translateY(-1px); }
+.tema-telon input:focus, .tema-telon select:focus, .tema-telon textarea:focus { box-shadow: 0 0 0 3px rgba(224,178,85,.35); }
+.tema-telon li a:hover, .tema-telon div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-telon div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-telon h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #a3162b; opacity: .85; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-telon h1, .tema-telon h2, .tema-telon table, .tema-telon div[style*="border"], .tema-telon li a { animation: aparece .55s ease both; }
+  .tema-telon h1::after { animation: flota 3.2s ease-in-out infinite; }
+.tema-telon::before { animation: brillo 5s ease-in-out infinite; }
+}

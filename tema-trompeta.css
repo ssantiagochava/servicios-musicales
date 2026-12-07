@@ -1,0 +1,95 @@
+/* ==========================================================
+   tema-trompeta.css  -  Tema "Trompeta" (usuarios): latón, vino y tres pistones
+   Uso:  <body class="tema-trompeta">
+   Sin internet la tipografía cae a una letra del sistema sin romperse.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,500&display=swap");
+
+.tema-trompeta {
+  --tinta: #f7ead9; --fondo: #2a0f17; --linea: #5a2a37;
+  --acento: #f0c24b; --acento-fuerte: #ffdc7d; --tinta-sobre-acento: #2a0f17;
+  --error-fondo: #4a1a1f; --error-texto: #ffb3b9;
+  --fuente-titulos: "Playfair Display", Georgia, serif;
+  --alto: 92px;
+  position: relative;
+  margin: 2rem auto 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto) + 2.2rem);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #f0c24b, 0 0 0 6px #14070b, 0 0 46px 6px rgba(240,194,75,.2), 0 30px 60px rgba(0,0,0,.6);
+}
+/* Fondo del escenario (si el navegador no soporta :has, se ve la página sola) */
+:root:has(body.tema-trompeta) { min-height: 100%; background: radial-gradient(circle at 50% 0%, #5a1a2b, #14070b 70%); }
+
+.tema-trompeta::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--alto);
+  border-radius: 10px 10px 0 0; border-bottom: 3px solid #f0c24b;
+  background: radial-gradient(circle at 20% 28px, #fbeab0 0 9px, #8a5f0b 9px 11px, transparent 12px), radial-gradient(circle at 30% 28px, #fbeab0 0 9px, #8a5f0b 9px 11px, transparent 12px), radial-gradient(circle at 40% 28px, #fbeab0 0 9px, #8a5f0b 9px 11px, transparent 12px), linear-gradient(90deg, transparent 0 19%, #c8921a 19% 20.3%, transparent 20.3% 29%, #c8921a 29% 30.3%, transparent 30.3% 39%, #c8921a 39% 40.3%, transparent 40.3%) 0 28px / 100% 34px no-repeat, linear-gradient(180deg, transparent 0 58px, #f0c24b 58px 68px, #8a5f0b 68px 71px, transparent 71px 78px, #d9a521 78px 84px, transparent 84px), linear-gradient(#4a1522, #2a0f17);
+}
+.tema-trompeta::after {
+  content: "Musical Chorus"; white-space: pre; position: absolute;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--fuente-titulos); top: 14px; right: 0; width: 210px; height: 64px; padding-left: 36px; font-size: 1.15rem; font-style: italic; color: #4a1522; clip-path: polygon(0 36%, 100% 0, 100% 100%, 0 64%); background: linear-gradient(#ffe39a, #d9a521 55%, #8a5f0b);
+}
+
+.tema-trompeta h1 { display: flex; align-items: center; gap: .8rem; font-size: 2.4rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 1.4rem; }
+.tema-trompeta h1::before { content: ""; flex: none; width: 40px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='2' y='17' width='25' height='4' fill='%23f0c24b'/%3E%3Cpath d='M27 11l11-5v27l-11-5z' fill='%23f0c24b'/%3E%3Cpath d='M7 25a6 6 0 0 0 12 0' stroke='%23f0c24b' stroke-width='3' fill='none'/%3E%3Ccircle cx='9' cy='13' r='2.2' fill='%237a1f2b'/%3E%3Ccircle cx='15' cy='13' r='2.2' fill='%237a1f2b'/%3E%3Ccircle cx='21' cy='13' r='2.2' fill='%237a1f2b'/%3E%3C/svg%3E") no-repeat center / contain; }
+.tema-trompeta h2 { color: #f0c24b; font-weight: 700; margin-top: 2.4rem; }
+.tema-trompeta a { text-decoration-color: #ffdc7d; }
+.tema-trompeta label { margin-right: .5rem; }
+
+.tema-trompeta table { border: 0; border-collapse: separate; border-spacing: 0; }
+.tema-trompeta th { background: linear-gradient(#f6d77a, #d9a521 55%, #a9760f); color: #2a0f17; font-weight: 700; border-bottom: 3px solid #7a1f2b; }
+.tema-trompeta th:first-child { border-radius: 6px 0 0 0; } .tema-trompeta th:last-child { border-radius: 0 6px 0 0; }
+.tema-trompeta td { background: #351620; border-bottom: 1px solid var(--linea); }
+.tema-trompeta tr:nth-child(even) td { background: #3d1b27; }
+.tema-trompeta tr[style*="fdd"] td { background: var(--error-fondo) !important; }
+.tema-trompeta tr[style*="777"] { opacity: .6; }
+.tema-trompeta strong[style*="red"] { display: inline-block; padding: .05rem .5rem; margin-left: .3rem; color: #fff !important; background: #c4162a; border-radius: 4px; font-size: .85rem; }
+.tema-trompeta p[style*="red"] { padding: .6rem 1rem; background: var(--error-fondo); border-left: 4px solid #c4162a; border-radius: 4px; color: var(--error-texto) !important; }
+
+.tema-trompeta input[type="text"], .tema-trompeta input[type="url"], .tema-trompeta input[type="number"], .tema-trompeta input[type="email"],
+.tema-trompeta input[type="password"], .tema-trompeta input[type="tel"], .tema-trompeta input[type="date"], .tema-trompeta input[type="time"],
+.tema-trompeta select, .tema-trompeta textarea { color: #f7ead9; background: #1a090e; border: 1px solid #7a3a48; border-radius: 6px; color-scheme: dark; }
+.tema-trompeta input:focus, .tema-trompeta select:focus { border-color: #f0c24b; }
+.tema-trompeta :focus-visible { outline: 3px solid #f0c24b; outline-offset: 2px; }
+
+.tema-trompeta button {
+  font: inherit; font-weight: 700; color: #2a0f17; padding: .45rem 1.15rem .5rem; margin: .15rem .2rem;
+  background: linear-gradient(#f6d77a, #d9a521 55%, #a9760f); border: 1px solid #5a3d06; border-bottom: 5px solid #7a5a10; border-radius: 999px;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.tema-trompeta button:hover { filter: brightness(1.1); }
+.tema-trompeta button:active { transform: translateY(4px); border-bottom-width: 1px; }
+
+@media (max-width: 720px) {
+  .tema-trompeta { --alto: 70px; width: calc(100% - 1.5rem); }
+  .tema-trompeta::after { transform: scale(.78); transform-origin: right top; }
+  .tema-trompeta h1 { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-trompeta button:active { transform: none; } }
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-trompeta { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%23f0c24b' stroke-opacity='0.1' stroke-width='1'/%3E%3Cg fill='%23f0c24b' fill-opacity='0.22'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%23f0c24b' stroke-opacity='0.22' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-trompeta ::selection { background: #f0c24b; color: #2a0f17; }
+:root:has(body.tema-trompeta) { scrollbar-color: #f0c24b rgba(0, 0, 0, .3); }
+.tema-trompeta h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-trompeta h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #f0c24b, transparent); opacity: .55; }
+.tema-trompeta tr:hover td { filter: brightness(1.07); }
+.tema-trompeta tr:hover td:first-child { box-shadow: inset 4px 0 0 #f0c24b; }
+.tema-trompeta button:hover:not(:active) { transform: translateY(-1px); }
+.tema-trompeta input:focus, .tema-trompeta select:focus, .tema-trompeta textarea:focus { box-shadow: 0 0 0 3px rgba(240,194,75,.3); }
+.tema-trompeta li a:hover, .tema-trompeta div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-trompeta div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-trompeta h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #f0c24b; opacity: .85; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-trompeta h1, .tema-trompeta h2, .tema-trompeta table, .tema-trompeta div[style*="border"], .tema-trompeta li a { animation: aparece .55s ease both; }
+  .tema-trompeta h1::after { animation: flota 3.2s ease-in-out infinite; }
+.tema-trompeta::before { animation: brillo 5s ease-in-out infinite; }
+}

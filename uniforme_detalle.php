@@ -39,8 +39,11 @@ while (count($filas) < 6) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pedido de uniformes #<?php echo $id; ?> - Servicios Musicales</title>
+    <link rel="stylesheet" href="/servicios-musicales/estilos.css">
+    <link rel="stylesheet" href="/servicios-musicales/tema-acordeon.css">
+    <link rel="stylesheet" href="/servicios-musicales/marca.css">
 </head>
-<body>
+<body class="tema-acordeon">
     <h1>Pedido de uniformes #<?php echo $id; ?></h1>
     <p><a href="/servicios-musicales/panel_cliente.php">&larr; Volver al panel</a></p>
     <?php mostrarFlash(); ?>

@@ -1,0 +1,95 @@
+/* ==========================================================
+   tema-arpa.css  -  Tema "Arpa" (agenda de asesorías): cuerdas doradas sobre verde esmeralda
+   Uso:  <body class="tema-arpa">
+   Sin internet la tipografía cae a una letra del sistema sin romperse.
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap");
+
+.tema-arpa {
+  --tinta: #17352a; --fondo: #f6faf4; --linea: #d6e4d4;
+  --acento: #1f6b4f; --acento-fuerte: #c9a227; --tinta-sobre-acento: #ffffff;
+  --error-fondo: #fdecea; --error-texto: #7a1712;
+  --fuente-titulos: "Cormorant Garamond", Georgia, serif;
+  --alto: 92px;
+  position: relative;
+  margin: 2rem auto 3rem;
+  width: calc(100% - 3rem);
+  padding-top: calc(var(--alto) + 2.2rem);
+  border-radius: 10px;
+  box-shadow: 0 0 0 3px #c9a227, 0 0 0 6px #0c2f23, 0 26px 55px rgba(0,30,20,.5);
+}
+/* Fondo del escenario (si el navegador no soporta :has, se ve la página sola) */
+:root:has(body.tema-arpa) { min-height: 100%; background: radial-gradient(circle at 50% 0%, #1f6b4f, #08201a 75%); }
+
+.tema-arpa::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: var(--alto);
+  border-radius: 10px 10px 0 0; border-bottom: 3px solid #c9a227;
+  background: linear-gradient(0deg, #6b3f1d 0 11px, transparent 12px), repeating-linear-gradient(90deg, transparent 0 21px, #e6c35c 21px 22px) 0 0 / 100% 100%, linear-gradient(174deg, #c9a227 0 6px, #0c2f23 7px 24%, transparent 25%), linear-gradient(#15503b, #0c2f23);
+}
+.tema-arpa::after {
+  content: "Musical Chorus"; white-space: pre; position: absolute;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--fuente-titulos); top: 24px; left: 50%; transform: translateX(-50%); height: 44px; padding: 0 1.8rem; font-size: 1.5rem; font-weight: 700; font-style: italic; white-space: nowrap; color: #f2dd8c; border-radius: 30px 30px 8px 8px; border: 1px solid #c9a227; background: linear-gradient(#15503b, #08201a); box-shadow: 0 3px 8px rgba(0,0,0,.5);
+}
+
+.tema-arpa h1 { display: flex; align-items: center; gap: .8rem; font-size: 2.4rem; font-weight: 700; letter-spacing: .02em; margin-bottom: 1.4rem; }
+.tema-arpa h1::before { content: ""; flex: none; width: 40px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M9 37V9c0-4 4-6 8-3 7 4 13 14 15 31z' fill='none' stroke='%23c9a227' stroke-width='3'/%3E%3Cpath d='M13 12v25M17 14v23M21 18v19M25 24v13M29 31v6' stroke='%231f6b4f' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat center / contain; }
+.tema-arpa h2 { color: #1f6b4f; font-weight: 700; margin-top: 2.4rem; }
+.tema-arpa a { text-decoration-color: #c9a227; }
+.tema-arpa label { margin-right: .5rem; }
+
+.tema-arpa table { border: 0; border-collapse: separate; border-spacing: 0; }
+.tema-arpa th { background: linear-gradient(#1f6b4f, #19593f 55%, #15503b); color: #f6e9b8; font-weight: 700; border-bottom: 3px solid #c9a227; }
+.tema-arpa th:first-child { border-radius: 6px 0 0 0; } .tema-arpa th:last-child { border-radius: 0 6px 0 0; }
+.tema-arpa td { background: #ffffff; border-bottom: 1px solid var(--linea); }
+.tema-arpa tr:nth-child(even) td { background: #eef5ec; }
+.tema-arpa tr[style*="fdd"] td { background: var(--error-fondo) !important; }
+.tema-arpa tr[style*="777"] { opacity: .6; }
+.tema-arpa strong[style*="red"] { display: inline-block; padding: .05rem .5rem; margin-left: .3rem; color: #fff !important; background: #c4162a; border-radius: 4px; font-size: .85rem; }
+.tema-arpa p[style*="red"] { padding: .6rem 1rem; background: var(--error-fondo); border-left: 4px solid #c4162a; border-radius: 4px; color: var(--error-texto) !important; }
+
+.tema-arpa input[type="text"], .tema-arpa input[type="url"], .tema-arpa input[type="number"], .tema-arpa input[type="email"],
+.tema-arpa input[type="password"], .tema-arpa input[type="tel"], .tema-arpa input[type="date"], .tema-arpa input[type="time"],
+.tema-arpa select, .tema-arpa textarea { color: #17352a; background: #ffffff; border: 1px solid #a9c5b3; border-radius: 6px; color-scheme: light; }
+.tema-arpa input:focus, .tema-arpa select:focus { border-color: #1f6b4f; }
+.tema-arpa :focus-visible { outline: 3px solid #1f6b4f; outline-offset: 2px; }
+
+.tema-arpa button {
+  font: inherit; font-weight: 700; color: #17352a; padding: .45rem 1.15rem .5rem; margin: .15rem .2rem;
+  background: linear-gradient(#f2dd8c, #c9a227 55%, #8d7010); border: 1px solid #6b560c; border-bottom: 5px solid #6b560c; border-radius: 999px;
+  cursor: pointer; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.tema-arpa button:hover { filter: brightness(1.1); }
+.tema-arpa button:active { transform: translateY(4px); border-bottom-width: 1px; }
+
+@media (max-width: 720px) {
+  .tema-arpa { --alto: 70px; width: calc(100% - 1.5rem); }
+  .tema-arpa::after { transform: scale(.78); transform-origin: right top; }
+  .tema-arpa h1 { font-size: 1.8rem; }
+}
+@media (prefers-reduced-motion: reduce) { .tema-arpa button:active { transform: none; } }
+
+/* ===== Detalles finos (pentagrama, notas, brillos) ===== */
+.tema-arpa { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='70' viewBox='0 0 440 70'%3E%3Cpath d='M0 14h440M0 24h440M0 34h440M0 44h440M0 54h440' stroke='%231f6b4f' stroke-opacity='0.16' stroke-width='1'/%3E%3Cg fill='%231f6b4f' fill-opacity='0.35'%3E%3Cellipse cx='70' cy='44' rx='6.5' ry='4.6' transform='rotate(-20 70 44)'/%3E%3Cellipse cx='170' cy='34' rx='6.5' ry='4.6' transform='rotate(-20 170 34)'/%3E%3Cellipse cx='270' cy='54' rx='6.5' ry='4.6' transform='rotate(-20 270 54)'/%3E%3Cellipse cx='370' cy='24' rx='6.5' ry='4.6' transform='rotate(-20 370 24)'/%3E%3C/g%3E%3Cpath d='M7643V15M17633V5M27653V25M37623V-5' stroke='%231f6b4f' stroke-opacity='0.35' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") 0 100% / 440px 70px repeat-x, var(--fondo); padding-bottom: 5.6rem; }
+.tema-arpa ::selection { background: #1f6b4f; color: #ffffff; }
+:root:has(body.tema-arpa) { scrollbar-color: #1f6b4f rgba(0, 0, 0, .3); }
+.tema-arpa h2 { display: flex; align-items: center; gap: .7rem; }
+.tema-arpa h2::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: linear-gradient(90deg, #1f6b4f, transparent); opacity: .55; }
+.tema-arpa tr:hover td { filter: brightness(1.07); }
+.tema-arpa tr:hover td:first-child { box-shadow: inset 4px 0 0 #1f6b4f; }
+.tema-arpa button:hover:not(:active) { transform: translateY(-1px); }
+.tema-arpa input:focus, .tema-arpa select:focus, .tema-arpa textarea:focus { box-shadow: 0 0 0 3px rgba(201,162,39,.35); }
+.tema-arpa li a:hover, .tema-arpa div[style*="border"]:hover { transform: translateY(-2px); }
+.tema-arpa div[style*="border"] { transition: transform .2s, box-shadow .2s; }
+.tema-arpa h1::after { content: "\266A \266B \266A"; font-family: "Segoe UI Symbol", serif; font-size: 1.15rem; letter-spacing: .2em; margin-left: auto; color: #1f6b4f; opacity: .85; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes aparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+  @keyframes brillo { 0%, 100% { filter: brightness(1); } 50% { filter: brightness(1.22); } }
+  @keyframes parpadeo { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+  .tema-arpa h1, .tema-arpa h2, .tema-arpa table, .tema-arpa div[style*="border"], .tema-arpa li a { animation: aparece .55s ease both; }
+  .tema-arpa h1::after { animation: flota 3.2s ease-in-out infinite; }
+.tema-arpa::before { animation: brillo 5s ease-in-out infinite; }
+}
