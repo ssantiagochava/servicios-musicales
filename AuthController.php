@@ -1,9 +1,6 @@
 <?php
 require_once __DIR__ . '/database.php';
-
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+require_once __DIR__ . '/sesion.php';
 
 const TIPOS_CLIENTE = ['Director de banda', 'Institución', 'Músico', 'Familia'];
 
@@ -35,6 +32,7 @@ function autenticarUsuario(string $correo, string $password): array
     $_SESSION['nombre'] = $usuario['nombre'];
     $_SESSION['rol_nombre'] = $usuario['rol_nombre'];
     $_SESSION['subtipo'] = $usuario['subtipo_empleado'];
+    $_SESSION['ultima_actividad'] = time();
 
     return ['ok' => true, 'rol' => $usuario['rol_nombre']];
 }

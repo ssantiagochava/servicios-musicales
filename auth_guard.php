@@ -1,11 +1,8 @@
 <?php
 require_once __DIR__ . '/database.php';
+require_once __DIR__ . '/sesion.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
-
-function cerrarSesionYIrAlLogin(): never
+function cerrarSesionYIrAlLogin(bool $porInactividad = false): never
 {
     $_SESSION = [];
     if (ini_get('session.use_cookies')) {
@@ -13,7 +10,7 @@ function cerrarSesionYIrAlLogin(): never
         setcookie(session_name(), '', time() - 42000, $p['path'], $p['domain'], $p['secure'], $p['httponly']);
     }
     session_destroy();
-    header('Location: /servicios-musicales/login.php');
+    header('Location: /servicios-musicales/login.php' . ($porInactividad ? '?expirada=1' : ''));
     exit;
 }
 
@@ -28,6 +25,13 @@ function exigirSesion(): void
         header('Location: /servicios-musicales/login.php');
         exit;
     }
+
+    // Expiración por inactividad (RNF-05): cada petición renueva el plazo.
+    $ahora = time();
+    if (isset($_SESSION['ultima_actividad']) && $ahora - (int) $_SESSION['ultima_actividad'] > SESION_INACTIVIDAD_MAX) {
+        cerrarSesionYIrAlLogin(true);
+    }
+    $_SESSION['ultima_actividad'] = $ahora;
 
     try {
         $stmt = obtenerConexion()->prepare(

@@ -164,8 +164,12 @@ function tomarCotizacion(int $id, int $empleadoId): bool
     $pdo = obtenerConexion();
     try {
         $pdo->beginTransaction();
-        $u = $pdo->prepare("UPDATE cotizaciones SET estado = 'En proceso', empleado_id = :e WHERE id = :id AND estado = 'Pendiente'");
-        $u->execute([':e' => $empleadoId, ':id' => $id]);
+        // Si ya tiene responsable asignado (RF-13), solo esa persona puede tomarla.
+        $u = $pdo->prepare(
+            "UPDATE cotizaciones SET estado = 'En proceso', empleado_id = :e
+              WHERE id = :id AND estado = 'Pendiente' AND (empleado_id IS NULL OR empleado_id = :e2)"
+        );
+        $u->execute([':e' => $empleadoId, ':e2' => $empleadoId, ':id' => $id]);
         if ($u->rowCount() !== 1) {
             $pdo->rollBack();
             return false;
@@ -180,6 +184,51 @@ function tomarCotizacion(int $id, int $empleadoId): bool
         error_log('tomarCotizacion: ' . $ex->getMessage());
         return false;
     }
+}
+
+/** Empleados activos de Ventas/Atención, a quienes se pueden asignar cotizaciones (RF-13). */
+function listarEmpleadosVentas(): array
+{
+    return obtenerConexion()->query(
+        "SELECT u.id, u.nombre FROM usuarios u JOIN roles r ON r.id = u.rol_id
+          WHERE r.nombre = 'Empleado' AND u.subtipo_empleado = 'Ventas/Atención' AND u.activo = 1
+          ORDER BY u.nombre"
+    )->fetchAll();
+}
+
+/**
+ * Asigna la cotización a un empleado de Ventas/Atención activo (RF-13). Solo mientras está
+ * Pendiente o En proceso. El estado no cambia; solo cambia quién es el responsable.
+ */
+function asignarCotizacion(int $id, int $empleadoDestinoId): array
+{
+    $pdo = obtenerConexion();
+    try {
+        $pdo->beginTransaction();
+        $s = $pdo->prepare('SELECT estado FROM cotizaciones WHERE id = :id FOR UPDATE');
+        $s->execute([':id' => $id]);
+        $estado = $s->fetchColumn();
+        if ($estado === false || !in_array($estado, ['Pendiente', 'En proceso'], true)) {
+            $pdo->rollBack();
+            return ['ok' => false, 'error' => 'Solo se pueden asignar cotizaciones pendientes o en proceso.'];
+        }
+
+        $validos = array_column(listarEmpleadosVentas(), 'id');
+        if (!in_array($empleadoDestinoId, array_map('intval', $validos), true)) {
+            $pdo->rollBack();
+            return ['ok' => false, 'error' => 'Selecciona un empleado de Ventas/Atención activo.'];
+        }
+
+        $pdo->prepare('UPDATE cotizaciones SET empleado_id = :e WHERE id = :id')->execute([':e' => $empleadoDestinoId, ':id' => $id]);
+        $pdo->commit();
+    } catch (PDOException $ex) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        error_log('asignarCotizacion: ' . $ex->getMessage());
+        return ['ok' => false, 'error' => 'No se pudo asignar la cotización. Intenta más tarde.'];
+    }
+    return ['ok' => true, 'error' => ''];
 }
 
 /** En proceso -> Enviada con monto, detalle y vigencia (RF-14). */

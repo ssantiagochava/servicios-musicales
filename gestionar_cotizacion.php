@@ -18,8 +18,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (tomarCotizacion($id, $empleadoId)) {
             flash('Cotización asignada a ti. Ya puedes responderla.');
         } else {
-            flash('No se pudo tomar la cotización: ya no está pendiente.', 'error');
+            flash('No se pudo tomar la cotización: ya no está pendiente o está asignada a otra persona.', 'error');
         }
+        redirigir('gestionar_cotizacion.php?id=' . $id);
+    }
+
+    if ($accion === 'asignar') {
+        $r = asignarCotizacion($id, (int) ($_POST['empleado'] ?? 0));
+        flash($r['ok'] ? 'Responsable asignado.' : $r['error'], $r['ok'] ? 'ok' : 'error');
         redirigir('gestionar_cotizacion.php?id=' . $id);
     }
 
@@ -56,6 +62,9 @@ $esMia = (int) $cot['empleado_id'] === $empleadoId;
     <h1>Cotización <?php echo e($cot['numero_seguimiento']); ?></h1>
     <p><a href="/servicios-musicales/bandeja_cotizaciones.php">&larr; Volver a la bandeja</a></p>
     <?php mostrarFlash(); ?>
+    <?php if ($errores): ?>
+        <ul style="color: red;"><?php foreach ($errores as $err): ?><li><?php echo e($err); ?></li><?php endforeach; ?></ul>
+    <?php endif; ?>
 
     <p><strong>Cliente:</strong> <?php echo e($cot['cliente']); ?><br>
        <strong>Tipo:</strong> <?php echo e($cot['tipo']); ?><br>
@@ -77,7 +86,26 @@ $esMia = (int) $cot['empleado_id'] === $empleadoId;
         <?php endforeach; ?>
     </table>
 
-    <?php if ($cot['estado'] === 'Pendiente'): ?>
+    <?php if (in_array($cot['estado'], ['Pendiente', 'En proceso'], true)): ?>
+        <h2>Asignar responsable</h2>
+        <form method="POST" action="/servicios-musicales/gestionar_cotizacion.php">
+            <?php echo csrfCampo(); ?>
+            <input type="hidden" name="accion" value="asignar">
+            <input type="hidden" name="id" value="<?php echo $id; ?>">
+            <select name="empleado" required>
+                <option value="">Selecciona un empleado...</option>
+                <?php foreach (listarEmpleadosVentas() as $emp): ?>
+                    <option value="<?php echo (int) $emp['id']; ?>" <?php echo (int) $emp['id'] === (int) $cot['empleado_id'] ? 'selected' : ''; ?>><?php echo e($emp['nombre']); ?></option>
+                <?php endforeach; ?>
+            </select>
+            <button type="submit">Asignar</button>
+        </form>
+    <?php endif; ?>
+
+    <?php if ($cot['estado'] === 'Pendiente' && $cot['empleado_id'] !== null && !$esMia): ?>
+        <h2>Atender</h2>
+        <p>Esta cotización está asignada a <?php echo e($cot['responsable']); ?>. Solo esa persona puede tomarla; puedes reasignarla arriba.</p>
+    <?php elseif ($cot['estado'] === 'Pendiente'): ?>
         <h2>Atender</h2>
         <form method="POST" action="/servicios-musicales/gestionar_cotizacion.php">
             <?php echo csrfCampo(); ?>
@@ -86,9 +114,6 @@ $esMia = (int) $cot['empleado_id'] === $empleadoId;
         </form>
     <?php elseif ($cot['estado'] === 'En proceso' && $esMia): ?>
         <h2>Responder al cliente</h2>
-        <?php if ($errores): ?>
-            <ul style="color: red;"><?php foreach ($errores as $err): ?><li><?php echo e($err); ?></li><?php endforeach; ?></ul>
-        <?php endif; ?>
         <form method="POST" action="/servicios-musicales/gestionar_cotizacion.php">
             <?php echo csrfCampo(); ?>
             <input type="hidden" name="id" value="<?php echo $id; ?>">
