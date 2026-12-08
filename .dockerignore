@@ -1,0 +1,10 @@
+.git
+.gitignore
+.gitattributes
+.dockerignore
+Dockerfile
+config.php
+config.example.php
+README.md
+docs
+tests
