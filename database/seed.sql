@@ -20,10 +20,10 @@ INSERT IGNORE INTO categorias_instrumento (id, nombre) VALUES
 INSERT IGNORE INTO usuarios
     (id, rol_id, nombre, correo, telefono, tipo_cliente, subtipo_empleado, password_hash, activo)
 VALUES
-    (1, 1, 'Admin Prueba',         'admin@prueba.local',      NULL, NULL,              NULL,               '$2y$10$5ChPf2F4BP4gc4ho/NOQm.ve1KH8AS1BBmLBKjd/iJ6oFpGuK52NW', 1),
-    (2, 2, 'Empleado Producción',  'produccion@prueba.local', NULL, NULL,              'Producción',       '$2y$10$cDimZlmSarvhsFzPlGz.feRgghSgE31krKYPNR.IVju1rV2dE6IKm', 1),
-    (3, 2, 'Empleado Ventas',      'ventas@prueba.local',     NULL, NULL,              'Ventas/Atención',  '$2y$10$OmsCOE3R.1klM6SuIXFWW.I7iT0zJA4goyRCNSgdLHdW0.SsiIA7q', 1),
-    (4, 3, 'Cliente Prueba',       'cliente@prueba.local',    NULL, 'Director de banda', NULL,            '$2y$10$Z6DcrjoynVFI9BpoDHm0iuOX7qBNRGfaKevQFKUlRKwQj3T6Jgwze', 1);
+    (1, 1, 'Admin Prueba',         'admin@prueba.local',      NULL, NULL,              NULL,               '$2y$10$CNKtd79FIOOB.35EumqxB.nsKJkK6P/dqqSi/D3/vIy/bXm3Xa5Iq', 1),
+    (2, 2, 'Empleado Producción',  'produccion@prueba.local', NULL, NULL,              'Producción',       '$2y$10$tRtidkVH4nr0mRky/GNzPuhiaIasKinPfm7ny6JOkBdD1e5mu.5ca', 1),
+    (3, 2, 'Empleado Ventas',      'ventas@prueba.local',     NULL, NULL,              'Ventas/Atención',  '$2y$10$VJIjAkHHKMvnc2dhh5y97e8B/RSfB5mqfnmaS8IvArqoB/NRzbeyS', 1),
+    (4, 3, 'Cliente Prueba',       'cliente@prueba.local',    NULL, 'Director de banda', NULL,            '$2y$10$BRz.YRmnJ7iSj08XkntBoeDlBEoolU/sD6gQ7Keiej5OfQPoUUNeC', 1);
 
 INSERT IGNORE INTO instrumentos
     (id, categoria_id, nombre, descripcion, tarifa, periodo_tarifa, requisitos, existencias, activo)
