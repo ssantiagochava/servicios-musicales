@@ -74,14 +74,14 @@ Inicia **Apache** desde el panel de XAMPP y entra a:
 
 ## Usuarios de prueba
 
-Solo para uso local. Los crea `database/seed.sql`.
+Solo para uso local. Los crea `database/seed.sql`. **Las contraseñas no se publican en el repositorio**: el equipo las entrega por privado.
 
-| Rol | Correo | Contraseña |
-|---|---|---|
-| Administrador | `admin@prueba.local` | `Admin123!` |
-| Empleado de Ventas/Atención | `ventas@prueba.local` | `Ventas123!` |
-| Empleado de Producción | `produccion@prueba.local` | `Prod123!` |
-| Cliente | `cliente@prueba.local` | `Cliente123!` |
+| Rol | Correo |
+|---|---|
+| Administrador | `admin@prueba.local` |
+| Empleado de Ventas/Atención | `ventas@prueba.local` |
+| Empleado de Producción | `produccion@prueba.local` |
+| Cliente | `cliente@prueba.local` |
 
 También se puede crear un cliente nuevo en `http://localhost/servicios-musicales/registro.php`.
 
