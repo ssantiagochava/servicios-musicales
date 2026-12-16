@@ -237,12 +237,25 @@ function caso(string $id, array $reqs, string $titulo, callable $fn): void
 
 final class Contexto
 {
-    public const CUENTAS = [
-        'admin' => ['admin@prueba.local', 'Admin123!'],
-        'ventas' => ['ventas@prueba.local', 'Ventas123!'],
-        'produccion' => ['produccion@prueba.local', 'Prod123!'],
-        'cliente' => ['cliente@prueba.local', 'Cliente123!'],
-    ];
+    /**
+     * Cuentas de prueba. Las contraseñas NO están en el repositorio: se leen de
+     * tests/credenciales.local.php (ignorado por git). Ver credenciales.example.php.
+     *
+     * @return array<string, array{0:string,1:string}>
+     */
+    public static function cuentas(): array
+    {
+        static $cuentas = null;
+        if ($cuentas === null) {
+            $archivo = __DIR__ . '/credenciales.local.php';
+            if (!is_file($archivo)) {
+                fwrite(STDERR, "Falta tests/credenciales.local.php. Copia tests/credenciales.example.php y completa las contraseñas.\n");
+                exit(2);
+            }
+            $cuentas = require $archivo;
+        }
+        return $cuentas;
+    }
 
     private array $sesiones = [];
     private ?PDO $pdo = null;
@@ -309,7 +322,7 @@ final class Contexto
     public function como(string $rol): Navegador
     {
         if (!isset($this->sesiones[$rol])) {
-            [$correo, $clave] = self::CUENTAS[$rol];
+            [$correo, $clave] = self::cuentas()[$rol];
             $n = new Navegador($this->base, $rol);
             $r = $n->login($correo, $clave);
             afirmar(in_array($r->status, [302], true), "No se pudo iniciar sesión como $rol");
@@ -321,7 +334,7 @@ final class Contexto
     /** Sesión nueva e independiente de una cuenta sembrada (para pruebas que la cierran o alteran). */
     public function sesionNueva(string $rol): Navegador
     {
-        [$correo, $clave] = self::CUENTAS[$rol];
+        [$correo, $clave] = self::cuentas()[$rol];
         $n = new Navegador($this->base, "$rol*");
         $n->login($correo, $clave);
         return $n;

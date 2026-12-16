@@ -52,7 +52,7 @@ caso('AUT-04', ['RNF-06'], 'El formulario de registro muestra el aviso de uso de
 caso('AUT-05', ['RF-02'], 'Credenciales válidas llevan al panel de cada rol (HU-02)', function (Contexto $c) {
     $esperado = ['admin' => 'panel_admin.php', 'ventas' => 'panel_empleado.php', 'produccion' => 'panel_empleado.php', 'cliente' => 'panel_cliente.php'];
     foreach ($esperado as $rol => $panel) {
-        [$correo, $clave] = Contexto::CUENTAS[$rol];
+        [$correo, $clave] = Contexto::cuentas()[$rol];
         $n = $c->anonimo();
         $r = $n->login($correo, $clave);
         redirige($r, $panel, "login de $rol");
@@ -62,7 +62,7 @@ caso('AUT-05', ['RF-02'], 'Credenciales válidas llevan al panel de cada rol (HU
 
 caso('AUT-06', ['RF-02'], 'Un login inválido muestra el mismo mensaje genérico sin revelar qué dato falló (HU-02)', function (Contexto $c) {
     $malaClave = $c->anonimo()->login('admin@prueba.local', 'incorrecta');
-    $noExiste = $c->anonimo()->login('nadie@prueba.local', 'Admin123!');
+    $noExiste = $c->anonimo()->login('nadie@prueba.local', Contexto::cuentas()['admin'][1]);
     visible($malaClave, 'Correo o contraseña incorrectos', 'contraseña incorrecta');
     visible($noExiste, 'Correo o contraseña incorrectos', 'correo inexistente');
     igual($malaClave->mensaje(), $noExiste->mensaje(), 'ambos mensajes deben ser idénticos');
@@ -95,7 +95,7 @@ caso('AUT-09', ['RF-07'], 'Cada rol solo accede a sus páginas; el resto respond
     ];
     $errores = [];
     foreach ($paginas as $pagina => $permitidos) {
-        foreach (array_keys(Contexto::CUENTAS) as $rol) {
+        foreach (array_keys(Contexto::cuentas()) as $rol) {
             $r = $c->como($rol)->get($pagina);
             $debe = in_array($rol, $permitidos, true) ? 200 : 403;
             if ($r->status !== $debe) {
@@ -122,7 +122,7 @@ caso('AUT-11', ['RNF-01'], 'Ninguna contraseña legible en la tabla usuarios: to
     foreach ($hashes as $h) {
         afirmar(str_starts_with($h['password_hash'], '$2y$'), "la cuenta {$h['correo']} no usa bcrypt");
         igual(60, strlen($h['password_hash']), 'longitud del hash de ' . $h['correo']);
-        afirmar(!in_array($h['password_hash'], ['Admin123!', 'Prueba1234', 'Cliente123!'], true), 'contraseña en texto plano');
+        afirmar(!in_array($h['password_hash'], array_merge(array_column(Contexto::cuentas(), 1), ['Prueba1234']), true), 'contraseña en texto plano');
     }
 });
 
@@ -216,7 +216,7 @@ caso('AUT-16', ['RNF-05'], 'Tras 30 minutos de inactividad se pide iniciar sesi�
 });
 
 caso('AUT-17', ['RNF-05'], 'La cookie de sesión es HttpOnly y SameSite=Lax', function (Contexto $c) {
-    $r = $c->anonimo()->login('cliente@prueba.local', 'Cliente123!');
+    $r = $c->anonimo()->login('cliente@prueba.local', Contexto::cuentas()['cliente'][1]);
     $cookie = $r->cabeceras['set-cookie'] ?? '';
     afirmar(stripos($cookie, 'HttpOnly') !== false, "falta HttpOnly: $cookie");
     afirmar(stripos($cookie, 'SameSite=Lax') !== false, "falta SameSite=Lax: $cookie");
@@ -309,7 +309,7 @@ caso('AUT-25', ['RF-02', 'RNF-05'], 'El identificador de sesión cambia al inici
     $n->get('login.php');
     $antes = $n->sid();
     afirmar($antes !== null && $antes !== '', 'la página de login debería abrir una sesión');
-    redirige($n->login('cliente@prueba.local', 'Cliente123!'), 'panel_cliente.php');
+    redirige($n->login('cliente@prueba.local', Contexto::cuentas()['cliente'][1]), 'panel_cliente.php');
     $despues = $n->sid();
     afirmar($despues !== null && $despues !== $antes, 'el identificador de sesión debe regenerarse al autenticarse');
 });

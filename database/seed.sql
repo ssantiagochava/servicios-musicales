@@ -1,11 +1,8 @@
 -- =============================================================================
 -- Datos iniciales y de PRUEBA (no usar en produccion).
 -- Idempotente: se puede ejecutar varias veces sin duplicar filas.
--- Contrasenas de prueba (solo locales):
---   admin@prueba.local      Admin123!
---   produccion@prueba.local Prod123!
---   ventas@prueba.local     Ventas123!
---   cliente@prueba.local    Cliente123!
+-- Las contrasenas de las cuentas de prueba NO se publican: las entrega el equipo
+-- por privado. Los hashes de abajo corresponden a esas cuentas.
 -- =============================================================================
 USE servicios_musicales;
 
